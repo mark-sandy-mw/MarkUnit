@@ -65,7 +65,7 @@ namespace MarkUnit.Classes
         public IClassMatchingInterfaceRule ImplementsInterface<TInterface>()
         {
             PredicateString.Add($"implements '{typeof(TInterface)}");
-            return InnerAppendCondition((c, i) => i.ImplementsInterface<TInterface>());
+            return InnerAppendCondition((c, i) => i.GUID == typeof(TInterface).GUID || i.ImplementsInterface<TInterface>());
         }
 
         public IClassMatchingInterfaceRule Is(Expression<Predicate<Type>> typeExpressionExpression)
