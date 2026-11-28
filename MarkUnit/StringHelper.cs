@@ -5,7 +5,7 @@ using System.Text.RegularExpressions;
 
 namespace MarkUnit
 {
-    public static class StringHelper
+    internal static class StringHelper
     {
         /// <summary>
         /// true if <paramref name="name"/> matches the wildcard pattern
@@ -38,15 +38,6 @@ namespace MarkUnit
         {
             var regex = "^" + Regex.Escape(pattern).Replace(@"\*", ".*") + "$";
             return new Regex(regex, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Singleline);
-        }
-    }
-
-    public static class TypeHelper
-    {
-        public static bool ImplementsInterface<TInterface>(this Type type)
-        {
-                return type.GetInterfaces().Any(i => i.GUID == typeof(TInterface).GUID);
-                // return typeof(TInterface).IsAssignableFrom(c.ClassType); Does not work here
         }
     }
 }

@@ -12,7 +12,7 @@ namespace MarkUnit
     /// <typeparam name="TFilterChain">The public filter chain interface returned by each filter method.</typeparam>
     internal class FilterBase<T, TFilter, TAssertion, TFilterChain>
         : IAndChainable<TFilter>
-        where TFilterChain : IFilterChain<TFilter, TAssertion>, IFollowUp<TFilter>
+        where TFilterChain : IFilterChain<TFilter, TAssertion>
     {
         protected readonly IItemSet<T> Items;
 
@@ -28,10 +28,12 @@ namespace MarkUnit
             return Chain.And();
         }
 
+        /// <summary>Negates the next filter condition and stays on the filter stage (without adding "and").</summary>
         public TFilter Not()
         {
             Items.Negate();
-            return Chain.FollowUp;
+            // Every subclass implements TFilter (e.g. ClassFilter : IClassFilter).
+            return (TFilter)(object)this;
         }
 
         public TAssertion Should()

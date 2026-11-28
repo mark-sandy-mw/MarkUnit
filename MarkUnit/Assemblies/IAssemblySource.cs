@@ -3,7 +3,7 @@
 namespace MarkUnit.Assemblies
 {
     /// <summary>Provides the assemblies of the solution under test.</summary>
-    public interface IAssemblySource
+    internal interface IAssemblySource
     {
         /// <summary>Wildcard pattern (see <c>StringHelper.Matches</c>) on the assembly name, e.g. <c>"XY.*"</c>. Empty selects all.</summary>
         string Pattern { get; set; }

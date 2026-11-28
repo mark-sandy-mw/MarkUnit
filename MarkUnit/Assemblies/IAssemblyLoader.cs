@@ -3,7 +3,7 @@
 namespace MarkUnit.Assemblies
 {
     /// <summary>Loads assemblies reflection-only, together with everything they reference, and caches them.</summary>
-    public interface IAssemblyLoader
+    internal interface IAssemblyLoader
     {
         /// <summary>Every assembly loaded so far, including referenced framework and third-party assemblies.</summary>
         IEnumerable<IAssemblyInfo> AllAssemblies { get; }

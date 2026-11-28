@@ -69,6 +69,29 @@ namespace Tests.MarkUnit
             StringAssert.Contains(exception.Message, "Tests.MarkUnit");
         }
 
+        [TestMethod]
+        public void FilterNot_Should_NegateTheNextFilterCondition()
+        {
+            // Every class except SolutionFixture is not named SolutionFixture.
+            CreateSolutionOfThisTestAssembly()
+                .EachClass().That().Not().HasNameMatching(nameof(SolutionFixture))
+                .Should().Not().HaveNameMatching(nameof(SolutionFixture))
+                .Check();
+        }
+
+        [TestMethod]
+        public void OnlyAClass_Should_Fail_WhenAClassOutsideTheFilterSatisfiesTheAssertion()
+        {
+            // "Only a class named SolutionFixture should be declared in Tests.MarkUnit" is false:
+            // the other fixtures are declared there too.
+            var rule = CreateSolutionOfThisTestAssembly()
+                .OnlyAClass().That().HasNameMatching(nameof(SolutionFixture))
+                .Should().BeDeclaredInNamespaceMatching("Tests.MarkUnit*");
+
+            var exception = Assert.ThrowsException<TestNotPassedException>(() => rule.Check());
+            StringAssert.Contains(exception.Message, nameof(TestResultLoggerFixture));
+        }
+
         private static Solution CreateSolutionOfThisTestAssembly()
         {
             return Solution.Create().FromMainAssembly(typeof(SolutionFixture).Assembly).Matching("Tests.MarkUnit");

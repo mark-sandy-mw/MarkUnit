@@ -24,7 +24,9 @@ Every rule chain must end with `Check()`, which throws `TestNotPassedException` 
 - Tests use MSTest 1.2 + Moq 4.8. Run them with vstest after building:
   `& "C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\Extensions\TestPlatform\vstest.console.exe" Tests.MarkUnit.NET\bin\Debug\Tests.MarkUnit.dll`
   For a single test: `/Tests:<MethodName>`, or `/TestCaseFilter:"FullyQualifiedName~ClassAssertionFixture"`.
-- Test fixtures mirror the source layout (`Tests.MarkUnit.NET/Classes/ClassAssertionFixture.cs` tests `MarkUnit/Classes/ClassAssertion.cs`). Most types are `internal`; `InternalsVisibleTo("Tests.MarkUnit")` and `("DynamicProxyGenAssembly2")` (for Moq) are set in `MarkUnit/Properties/AssemblyInfo.cs`.
+- Test fixtures mirror the source layout (`Tests.MarkUnit.NET/Classes/ClassAssertionFixture.cs` tests `MarkUnit/Classes/ClassAssertion.cs`). `InternalsVisibleTo("Tests.MarkUnit")` and `("DynamicProxyGenAssembly2")` (for Moq) are set in `MarkUnit/Properties/AssemblyInfo.cs`.
+- **Files and visibility**: one type per file, named after the type. Generic bases live in the `MarkUnit/` root (namespace `MarkUnit`), and subject-specific types live in `Assemblies/` or `Classes/`. Only these are `public`: `Solution`, `TestNotPassedException`, the stage interfaces and their generic bases (`ISubject`, `INegatable`, `IFilterChain`, `IAndChainable`, `ICheckable`), and the model interfaces (`IAssemblyInfo`, `IClassInfo`, `IAssembly`, `INamedComponent`). Everything else, including every other class, is `internal`.
+- Old-style `.csproj`: every new `.cs` file needs a `<Compile Include>` entry, or it silently isn't built (that's how `SolutionFixture` once went untested).
 
 ## Architecture
 

@@ -69,7 +69,6 @@
     <Compile Include="Classes\IClassDependencyAnalyzer.cs" />
     <Compile Include="Classes\IInterfaceAssertion.cs" />
     <Compile Include="Classes\IClassAssertionChain.cs" />
-    <Compile Include="Classes\INegatable.cs" />
     <Compile Include="Classes\IInterfaceSubject.cs" />
     <Compile Include="Classes\IClassFilterChain.cs" />
     <Compile Include="ItemSet.cs" />
@@ -108,6 +107,14 @@
     <Compile Include="Services.cs" />
     <Compile Include="PredicateString.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Assemblies\AssemblyWrapper.cs" />
+    <Compile Include="Assemblies\ReflectionApi.cs" />
+    <Compile Include="Classes\ClassFilterFactory.cs" />
+    <Compile Include="Classes\IInterfaceAssertionChain.cs" />
+    <Compile Include="Classes\InterfaceAssertionChain.cs" />
+    <Compile Include="INegatable.cs" />
+    <Compile Include="QuantifierExtensions.cs" />
+    <Compile Include="TypeHelper.cs" />
     <Compile Include="Solution.cs" />
     <Compile Include="StringHelper.cs" />
     <Compile Include="TestNotPassedException.cs" />

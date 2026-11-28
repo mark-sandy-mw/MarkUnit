@@ -3,6 +3,7 @@ using System.Reflection;
 
 namespace MarkUnit.Assemblies
 {
+    /// <summary>Mockable view of a <see cref="System.Reflection.Assembly"/>.</summary>
     public interface IAssembly
     {
         /// <summary>The wrapped <see cref="System.Reflection.Assembly"/>.</summary>
@@ -11,26 +12,5 @@ namespace MarkUnit.Assemblies
         string Location { get; }
         Type[] GetTypes();
         AssemblyName[] GetReferencedAssemblies();
-    }
-
-    class AssemblyWrapper : IAssembly
-    {
-        public AssemblyWrapper(Assembly assembly)
-        {
-            Native = assembly;
-        }
-
-        public Assembly Native { get; }
-        public string FullName => Native.FullName;
-        public string Location => Native.Location;
-        public Type[] GetTypes()
-        {
-            return Native.GetTypes();
-        }
-
-        public AssemblyName[] GetReferencedAssemblies()
-        {
-            return Native.GetReferencedAssemblies();
-        }
     }
 }

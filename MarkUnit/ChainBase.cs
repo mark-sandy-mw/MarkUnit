@@ -1,23 +1,19 @@
 ﻿namespace MarkUnit
 {
-    internal class ChainBase<T> : IAndChainable<T>, IFollowUp<T>
+    /// <summary>Shared base of the filter and assertion chains: <see cref="And"/> returns to the previous stage.</summary>
+    internal class ChainBase<T> : IAndChainable<T>
     {
-        public ChainBase(T followUp)
-        {
-            FollowUp = followUp;
-        }
+        private readonly T _previousStage;
 
-        public T FollowUp { get; }
+        public ChainBase(T previousStage)
+        {
+            _previousStage = previousStage;
+        }
 
         public T And()
         {
             PredicateString.Add("and");
-            return FollowUp;
+            return _previousStage;
         }
-    }
-
-    public interface IFollowUp<T>
-    {
-        T FollowUp { get; }
     }
 }

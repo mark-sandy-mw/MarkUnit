@@ -1,6 +1,6 @@
 ﻿namespace MarkUnit.Assemblies
 {
-    public class AssemblySubject : IAssemblySubject
+    internal class AssemblySubject : IAssemblySubject
     {
         private readonly IAssemblySource _assemblySource;
         private readonly Quantifier _quantifier;

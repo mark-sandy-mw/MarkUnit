@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Linq.Expressions;
-using MarkUnit.Classes;
 
 namespace MarkUnit.Assemblies
 {

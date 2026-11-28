@@ -4,7 +4,7 @@ using System.Linq;
 namespace MarkUnit.Assemblies
 {
     /// <summary>Loads a main assembly and, recursively, everything it references (<c>Solution.FromMainAssembly</c>).</summary>
-    public class MainAssemblySource : IAssemblySource
+    internal class MainAssemblySource : IAssemblySource
     {
         private readonly IAssemblyLoader _assemblyLoader;
         private IAssembly _mainAssembly;

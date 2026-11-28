@@ -89,14 +89,4 @@ namespace MarkUnit.Classes
             return AppendCondition(c => c.ClassType.GetInterfaces().Any(i => interfaceCondition(c, i)));
         }
     }
-
-    public interface IInterfaceAssertionChain : IAndChainable<IInterfaceAssertion>, ICheckable { }
-
-    internal class InterfaceAssertionChain
-        : AssertionChainBase<IInterfaceAssertion>,
-          IInterfaceAssertionChain
-    {
-        public InterfaceAssertionChain(IInterfaceAssertion assertion, Action check)
-            : base(assertion, check) { }
-    }
 }

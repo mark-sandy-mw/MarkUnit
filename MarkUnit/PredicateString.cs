@@ -1,6 +1,6 @@
 ﻿namespace MarkUnit
 {
-    public static class PredicateString
+    internal static class PredicateString
     {
         public static string Text { get; private set; }
 
