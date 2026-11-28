@@ -14,7 +14,7 @@ namespace MarkUnit.Classes {
             _classInfoCollector = classInfoCollector;
         }
 
-        public IFilter<IAssemblyInfo> Assemblies { get; set; }
+        public IItemSet<IAssemblyInfo> Assemblies { get; set; }
 
         public IEnumerable<IClassInfo> Get()
         {

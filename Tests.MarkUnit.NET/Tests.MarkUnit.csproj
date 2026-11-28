@@ -70,18 +70,18 @@
   </Choose>
   <ItemGroup>
     <Compile Include="Assemblies\AssemblyReaderFixture.cs" />
-    <Compile Include="Assemblies\AssemblyRuleFixture.cs" />
+    <Compile Include="Assemblies\AssemblyAssertionFixture.cs" />
     <Compile Include="AssertionVerifierFixture.cs" />
-    <Compile Include="Assemblies\AssemblyLogicalLinkFixture.cs" />
+    <Compile Include="Assemblies\AssemblyAssertionChainFixture.cs" />
     <Compile Include="Classes\ClassCollectorFixture.cs" />
     <Compile Include="Classes\ClassInfoCollectorFixture.cs" />
-    <Compile Include="Classes\ClassLogicalLinkFixture.cs" />
-    <Compile Include="Classes\ClassConditionFixture.cs" />
-    <Compile Include="Classes\ClassMatchingInterfaceConditionFixture.cs" />
-    <Compile Include="Classes\ClassPredicateFixture.cs" />
-    <Compile Include="Classes\ClassRuleFixture.cs" />
-    <Compile Include="Classes\ClassToInterfaceFilterMapperFixture.cs" />
-    <Compile Include="Classes\InterfacePredicateFixture.cs" />
+    <Compile Include="Classes\ClassAssertionChainFixture.cs" />
+    <Compile Include="Classes\ClassFilterFixture.cs" />
+    <Compile Include="Classes\InterfaceAssertionFixture.cs" />
+    <Compile Include="Classes\ClassSubjectFixture.cs" />
+    <Compile Include="Classes\ClassAssertionFixture.cs" />
+    <Compile Include="Classes\ClassToInterfaceItemSetFixture.cs" />
+    <Compile Include="Classes\InterfaceSubjectFixture.cs" />
     <Compile Include="Classes\MarkUnitInterfaceFixture.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SolutionFixture.cs" />

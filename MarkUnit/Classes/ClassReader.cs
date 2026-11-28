@@ -8,7 +8,7 @@ namespace MarkUnit.Classes
     {
         private readonly Dictionary<IAssemblyInfo, IClassInfo[]> _classes = new Dictionary<IAssemblyInfo, IClassInfo[]>();
 
-        public IEnumerable<IClassInfo> LoadFromAssemblies(IFilter<IAssemblyInfo> assemblies)
+        public IEnumerable<IClassInfo> LoadFromAssemblies(IItemSet<IAssemblyInfo> assemblies)
         {
             return assemblies.FilteredItems.SelectMany(LoadFromAssembly);
         }

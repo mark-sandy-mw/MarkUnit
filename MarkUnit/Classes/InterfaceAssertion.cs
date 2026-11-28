@@ -1,0 +1,98 @@
+﻿using System;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Reflection;
+
+namespace MarkUnit.Classes
+{
+    internal class InterfaceAssertion
+        : AssertionBase<IInterface, IInterfaceAssertion, IInterfaceAssertionChain>,
+         IInterfaceAssertion
+    {
+        public InterfaceAssertion(IAssertionVerifier<IInterface> verifier) : base(verifier)
+        {
+            Chain = new InterfaceAssertionChain(this, Check);
+        }
+
+        public InterfaceAssertion(IItemSet<IInterface> items, bool negateAssertion)
+            : this(CreateVerifier(items, negateAssertion)) { }
+
+        public IInterfaceAssertionChain HasMatchingName(Expression<Func<Type, string>> typeFilterExpression)
+        {
+            PredicateString.Add($"has matching name {typeFilterExpression}");
+            var classNameMatcher = typeFilterExpression.Compile();
+            return InnerAppendCondition((c,i) => i.Name.Matches(classNameMatcher(c.ClassType)));
+        }
+
+        private IInterfaceAssertionChain InnerAppendCondition(Func<IClassInfo,Type,bool> interfaceFilter)
+        {
+            return AppendCondition(c => c.ClassType.GetInterfaces().Any(i => interfaceFilter(c,i)));
+        }
+
+        public IInterfaceAssertionChain HasName(Expression<Predicate<string>> nameFilterExpression)
+        {
+            PredicateString.Add($"has name matching '{nameFilterExpression}'");
+            var nameFilter = nameFilterExpression.Compile();
+            return InnerAppendCondition((c,i)=> nameFilter(i.Name));
+        }
+
+        public IInterfaceAssertionChain HasNameMatching(string pattern)
+        {
+            PredicateString.Add($"has name matching '{pattern}'");
+            return InnerAppendCondition((c,i)=> i.Name.Matches(pattern));
+        }
+
+        public IInterfaceAssertionChain HasMatchingClassName()
+        {
+            PredicateString.Add($"has a name matching the name of the class (eg. MyClass implements IMyClass)");
+         
+            return InnerMatchesClassName("(^.*$)", "I$1");
+        }
+        private IInterfaceAssertionChain InnerMatchesClassName(string regExPatternOnClass, string matchingInterfaceRegEx)
+        {
+              return InnerAppendCondition((c,i)=> i.Name.MatchesRegEx(c.Name,regExPatternOnClass, matchingInterfaceRegEx));
+        }
+
+        public IInterfaceAssertionChain MatchesClassName(string regExPatternOnClass, string matchingInterfaceRegEx)
+        {
+            PredicateString.Add($"has a name matching the name of the class ('{regExPatternOnClass}', '{matchingInterfaceRegEx}'");
+            return InnerMatchesClassName(regExPatternOnClass,matchingInterfaceRegEx);
+        }
+
+        public IInterfaceAssertionChain ImplementsInterface<TInterface>()
+        {
+            PredicateString.Add($"implements '{typeof(TInterface)}");
+            return InnerAppendCondition((c, i) => i.GUID == typeof(TInterface).GUID || i.ImplementsInterface<TInterface>());
+        }
+
+        public IInterfaceAssertionChain Is(Expression<Predicate<Type>> typeExpressionExpression)
+        {
+            PredicateString.Add($"is '{typeExpressionExpression}'");
+            var typeFilter = typeExpressionExpression.Compile();
+            return InnerAppendCondition((c,i)=> typeFilter(i));
+        }
+
+        public IInterfaceAssertionChain IsDeclaredInAssembly(Expression<Predicate<Assembly>> predicateExpression)
+        {
+            PredicateString.Add($"is declared in an assembly matching '{predicateExpression}'");
+            var predicate = predicateExpression.Compile();
+            return InnerAppendCondition((c,i)=>  predicate(i.Assembly));
+        }
+
+        public IInterfaceAssertionChain IsDeclaredInAssemblyMatching(string pattern)
+        {
+            PredicateString.Add($"is declared in an assembly '{pattern}'");
+            return InnerAppendCondition((c,i)=> i.Assembly.FullName.Matches(pattern));
+        }
+    }
+
+    public interface IInterfaceAssertionChain :  IAndChainable<IInterfaceAssertion>, ICheckable{}
+
+    internal class InterfaceAssertionChain
+        : AssertionChainBase<IInterfaceAssertion>,
+          IInterfaceAssertionChain
+    {
+        public InterfaceAssertionChain(IInterfaceAssertion assertion, Action check)
+            : base(assertion, check) { }
+    }
+}

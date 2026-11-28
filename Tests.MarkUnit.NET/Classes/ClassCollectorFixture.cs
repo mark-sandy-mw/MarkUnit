@@ -20,7 +20,7 @@ namespace Tests.MarkUnit.Classes
         [TestMethod()]
         public void Get_Should_ExamineAllClassesFromAssemblies()
         {
-            var assemblyFilter=new Mock<IFilter<IAssemblyInfo>>().Object; 
+            var assemblyFilter=new Mock<IItemSet<IAssemblyInfo>>().Object; 
             var classReaderMock = new Mock<IClassReader>();
             var c1 = new Mock<IClassInfo>().Object;
             var c2 = new Mock<IClassInfo>().Object;

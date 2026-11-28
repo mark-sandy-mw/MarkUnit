@@ -10,11 +10,11 @@ namespace MarkUnit
     /// </summary>
     internal class AssertionVerifier<T> : IAssertionVerifier<T> where T : INamedComponent
     {
-        private readonly IFilter<T> _assertions;
+        private readonly IItemSet<T> _assertions;
         private readonly bool _negateAssertion;
         private readonly ITestResultLogger _testResultLogger;
 
-        public AssertionVerifier(IFilter<T> items, IFilter<T> assertions, bool negateAssertion, ITestResultLogger testResultLogger)
+        public AssertionVerifier(IItemSet<T> items, IItemSet<T> assertions, bool negateAssertion, ITestResultLogger testResultLogger)
         {
             Items = items;
             _assertions = assertions;
@@ -22,7 +22,7 @@ namespace MarkUnit
             _testResultLogger = testResultLogger;
         }
 
-        public IFilter<T> Items { get; }
+        public IItemSet<T> Items { get; }
 
         private bool TestsPassed()
         {

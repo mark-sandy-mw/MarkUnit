@@ -58,49 +58,49 @@ namespace MarkUnit
         
         }
 
-        private IAssemblyPredicate CreateAssembly(Quantifier quantifier)
+        private IAssemblySubject CreateAssembly(Quantifier quantifier)
         {
-            return new AssemblyPredicate(_assemblyCollector, quantifier);
+            return new AssemblySubject(_assemblyCollector, quantifier);
         }
 
-        public IAssemblyPredicate NoAssembly()
+        public IAssemblySubject NoAssembly()
         {
             PredicateString.Start("No assembly");
             return CreateAssembly(Quantifier.No);
         }
 
-        public IAssemblyPredicate EachAssembly()
+        public IAssemblySubject EachAssembly()
         {
             PredicateString.Start("Each assembly");
             return CreateAssembly(Quantifier.Each);
         }
 
-        private IClassPredicate CreateClass(Quantifier quantifier)
+        private IClassSubject CreateClass(Quantifier quantifier)
         {
             var classCollector = Instances.ClassCollector;
-            classCollector.Assemblies=new Filter<IAssemblyInfo>(_assemblyCollector.SolutionAssemblies);
-            return new ClassPredicate(classCollector, quantifier);
+            classCollector.Assemblies=new ItemSet<IAssemblyInfo>(_assemblyCollector.SolutionAssemblies);
+            return new ClassSubject(classCollector, quantifier);
         }
 
-        public IClassPredicate OnlyAClass()
+        public IClassSubject OnlyAClass()
         {
             PredicateString.Start("Only a class");
             return CreateClass(Quantifier.Only);
         }
 
-        public IAssemblyPredicate OnlyAnAssembly()
+        public IAssemblySubject OnlyAnAssembly()
         {
             PredicateString.Start("Only an assembly");
             return CreateAssembly(Quantifier.Only);
         }
 
-        public IClassPredicate EachClass()
+        public IClassSubject EachClass()
         {
             PredicateString.Start("Each class");
             return CreateClass(Quantifier.Each);
         }
 
-        public IClassPredicate NoClass()
+        public IClassSubject NoClass()
         {
             PredicateString.Start("No class");
             return CreateClass(Quantifier.No);

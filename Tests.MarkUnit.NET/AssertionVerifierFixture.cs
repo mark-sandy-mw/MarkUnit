@@ -82,11 +82,11 @@ namespace Tests.MarkUnit
 
         private IAssertionVerifier<TestItem> CreateSystemUnderTest(bool negate)
         {
-            var filterMock = new Mock<IFilter<TestItem>>(MockBehavior.Strict);
+            var filterMock = new Mock<IItemSet<TestItem>>(MockBehavior.Strict);
             var items = new[] {new TestItem(1), new TestItem(2), new TestItem(3), new TestItem(4), new TestItem(5)};
             filterMock.Setup(f => f.FilteredItems).Returns(items);
             var filter = filterMock.Object;
-            var assertions = new Filter<TestItem>(filter.FilteredItems);
+            var assertions = new ItemSet<TestItem>(filter.FilteredItems);
             _loggerMock = new Mock<ITestResultLogger>(MockBehavior.Loose);
             return new AssertionVerifier<TestItem>(filter, assertions, negate, _loggerMock.Object);
         }

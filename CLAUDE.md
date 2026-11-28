@@ -23,25 +23,27 @@ Every rule chain must end with `Check()`. Naming convention: filter methods afte
 - Build: `& "C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\MSBuild.exe" MarkUnit.sln`. Code analysis is enabled, so expect around 100 CA warnings. They aren't errors.
 - Tests use MSTest 1.2 + Moq 4.8. Run them with vstest after building:
   `& "C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\Extensions\TestPlatform\vstest.console.exe" Tests.MarkUnit.NET\bin\Debug\Tests.MarkUnit.dll`
-  For a single test: `/Tests:<MethodName>`, or `/TestCaseFilter:"FullyQualifiedName~ClassRuleFixture"`.- Test fixtures mirror the source layout (`Tests.MarkUnit.NET/Classes/ClassRuleFixture.cs` tests `MarkUnit/Classes/ClassRule.cs`). Most types are `internal`; `InternalsVisibleTo("Tests.MarkUnit")` and `("DynamicProxyGenAssembly2")` (for Moq) are set in `MarkUnit/Properties/AssemblyInfo.cs`.
+  For a single test: `/Tests:<MethodName>`, or `/TestCaseFilter:"FullyQualifiedName~ClassAssertionFixture"`.
+- Test fixtures mirror the source layout (`Tests.MarkUnit.NET/Classes/ClassAssertionFixture.cs` tests `MarkUnit/Classes/ClassAssertion.cs`). Most types are `internal`; `InternalsVisibleTo("Tests.MarkUnit")` and `("DynamicProxyGenAssembly2")` (for Moq) are set in `MarkUnit/Properties/AssemblyInfo.cs`.
 
 ## Architecture
 
-The fluent chain is a small grammar, and each grammatical position is its own interface/class. The same pattern exists twice, under `MarkUnit/Assemblies/` (`IAssemblyInfo`) and `MarkUnit/Classes/` (`IClassInfo`, plus `ClassMatchingInterfaceCondition` for the nested `Should().ImplementInterface().That()…` assertions). A change to one usually needs the same change in the other.
+The fluent chain is a small grammar with five stages. Every stage type is named **`{Subject}{Stage}`** (subject = `Assembly`, `Class` or `Interface`), and the class is named after its interface without the `I`. Keep new types in this scheme.
 
-```
-Solution.EachClass()/NoClass()/OnlyAClass()   -> ClassPredicate         (carries a Quantifier: Each/No/Only)
-  .That()/.Which()                            -> ClassCondition         (TestCollectionBase: filter methods)
-     .HasNameMatching(..)                     -> ClassFilterCondition   (FilterConditionBase: .And() / .Should())
-  .Should()                                   -> ClassRule              (RuleBase: assertion methods)
-     .BeInAssemblyMatching(..)                -> ClassLogicalLink       (AssertionChain<T>: .And() / .Check())
-  .Check()                                    -> IAssertionVerifier.Verify()
-```
+| Stage | Methods | Types (class example) | Generic base |
+|---|---|---|---|
+| Subject | `That()`, `Which()` | `IClassSubject` / `ClassSubject` | `ISubject<T>` |
+| Filter | `Has…`, `Is…`, `Implements…`, `Not()` | `IClassFilter` / `ClassFilter` | `FilterBase<…>`, `INegatable<T>` |
+| Filter chain | `And()`, `Should()` | `IClassFilterChain` / `ClassFilterChain` | `FilterChainBase<…>`, `IFilterChain<,>` |
+| Assertion | `Have…`, `Be…`, `Reference…`, `Not()` | `IClassAssertion` / `ClassAssertion` | `AssertionBase<…>` |
+| Assertion chain | `And()`, `Check()` | `IClassAssertionChain` / `ClassAssertionChain` | `AssertionChainBase<T>` |
 
-- **`Quantifier`** comes from `Solution`. `NegatesAssertion()` (No, Only) means no filtered item may satisfy the assertions, and `InvertsFilter()` (Only) applies `Not()` to the filter. Below the predicate it travels as the `negateAssertion` bool.
-- **`Filter<T>`** is the core: it wraps a lazy `IEnumerable<T>`, `AppendCondition` adds a `Where`, and `Negate()` inverts only the *next* appended condition. Subject filtering (`That`) and assertions (`Should`) each have their own `Filter<T>`. The assertion filter starts from the subject filter's items.
-- **`AssertionVerifier<T>`** compares the two. Normally every subject must survive the assertions, and with `negateAssertion` nothing may survive. It reports the result to `TestResultLogger`, which writes to the console and throws `TestNotPassedException` (message = rule text + failing names) on failure.
-- **Verifiers are created only in `RuleBase.CreateVerifier` / `Instances.CreateAssertionVerifier`.** Rule classes take an `IAssertionVerifier<T>` (tests pass a mock) and give their `AssertionChain` a `Check` callback.
+`ChainBase<T>` (implementing `IAndChainable<T>`) is the shared base of both chain types. Assemblies and classes each have all five stages, under `MarkUnit/Assemblies/` and `MarkUnit/Classes/`, so a change to one usually needs the same change in the other. Interfaces have only `IInterfaceSubject` / `IInterfaceAssertion` / `IInterfaceAssertionChain`, for the nested `Should().ImplementInterface().That()…` assertions.
+
+- **`Quantifier`** comes from `Solution` (`EachClass()` → `Each`, `NoClass()` → `No`, `OnlyAClass()` → `Only`). `NegatesAssertion()` (No, Only) means no filtered item may satisfy the assertions, and `InvertsFilter()` (Only) applies `Not()` to the filter. Below the subject it travels as the `negateAssertion` bool.
+- **`ItemSet<T>`** is the core: it wraps a lazy `IEnumerable<T>`, `AppendCondition` adds a `Where`, and `Negate()` inverts only the *next* appended condition. Filters (`That`) and assertions (`Should`) each have their own `ItemSet<T>`. The assertion set starts from the filtered items.
+- **`AssertionVerifier<T>`** compares the two. Normally every filtered item must survive the assertions, and with `negateAssertion` nothing may survive. It reports the result to `TestResultLogger`, which writes to the console and throws `TestNotPassedException` (message = rule text + failing names) on failure.
+- **Verifiers are created only in `AssertionBase.CreateVerifier` / `Instances.CreateAssertionVerifier`.** Assertion classes take an `IAssertionVerifier<T>` (tests pass a mock) and give their assertion chain a `Check` callback.
 - **`Instances`** is a hand-rolled service locator used instead of a DI container (Ninject is in `packages.config` but unused). The readers are cached singletons. `Instances.ImmediateCheck` (set by `Solution.WithImmediateCheck()`) is global and only suppresses the "Passed:" output.
 - **Loading**: `IAssemblyCollector` (`AssemblyCollector` walks references from a main assembly, `DirectoryAssemblyCollector` scans a folder). `IAssemblyReader` and `IClassReader` wrap reflection. `ClassInfoCollector` fills in each class's referenced namespaces and classes. `AssemblyWrapper`, `IAssembly`, `IAssemblyUtils` and related types exist so the reflection layer can be mocked.
 - **`PredicateString`** is a static, global string builder. Each fluent call appends words to it so the result log reads like the rule, and `Solution.EachClass()`/etc. reset it. It's global mutable state, so rules aren't thread-safe and every new fluent method must call `PredicateString.Add(...)`.
@@ -51,4 +53,4 @@ Solution.EachClass()/NoClass()/OnlyAClass()   -> ClassPredicate         (carries
 
 - `Instances.ImmediateCheck` is static, so `WithImmediateCheck()` affects every later `Solution` in the process. Tests that set it must reset it (see `SolutionFixture`).
 - `Instances.ClassCollector` is a single static instance shared across all `Solution`s, and `CreateClass` overwrites its `Assemblies` on each call.
-- `TypeHelper.ImplementsInterface<T>` compares interface GUIDs because a code comment says `IsAssignableFrom` "does not work here". It only looks at the interfaces a type implements or inherits, never the type itself. So when you test an interface type `i` against `T`, also check `i.GUID == typeof(T).GUID` (see `ClassMatchingInterfaceCondition.ImplementsInterface<T>`).
+- `TypeHelper.ImplementsInterface<T>` compares interface GUIDs because a code comment says `IsAssignableFrom` "does not work here". It only looks at the interfaces a type implements or inherits, never the type itself. So when you test an interface type `i` against `T`, also check `i.GUID == typeof(T).GUID` (see `InterfaceAssertion.ImplementsInterface<T>`).

@@ -28,7 +28,7 @@ namespace MarkUnit
      
         public static IClassCollector ClassCollector=new ClassCollector(ClassReader, ClassInfoCollector);
 
-        public static IAssertionVerifier<T> CreateAssertionVerifier<T>(IFilter<T> items, IFilter<T> assertions, bool negateAssertion) where T : INamedComponent
+        public static IAssertionVerifier<T> CreateAssertionVerifier<T>(IItemSet<T> items, IItemSet<T> assertions, bool negateAssertion) where T : INamedComponent
         {
             var testResultLogger = new TestResultLogger(reportPassed: !ImmediateCheck);
             return new AssertionVerifier<T>(items, assertions, negateAssertion, testResultLogger);

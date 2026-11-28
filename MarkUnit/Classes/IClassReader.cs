@@ -5,6 +5,6 @@ namespace MarkUnit.Classes
 {
     internal interface IClassReader
     {
-        IEnumerable<IClassInfo> LoadFromAssemblies(IFilter<IAssemblyInfo> assemblies);
+        IEnumerable<IClassInfo> LoadFromAssemblies(IItemSet<IAssemblyInfo> assemblies);
     }
 }
