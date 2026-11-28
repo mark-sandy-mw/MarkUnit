@@ -17,7 +17,7 @@ namespace MarkUnit.Classes
         {
             if (!_classes.TryGetValue(assembly, out IClassInfo[] classes))
             {
-                classes = assembly.Assembly.GetTypes().Where(c => c.IsClass).Select(t => new MarkUnitClass(assembly, t)).ToArray();
+                classes = assembly.Reflected.GetTypes().Where(c => c.IsClass).Select(t => new ClassInfo(assembly, t)).ToArray();
                 _classes.Add(assembly, classes);
             }
 

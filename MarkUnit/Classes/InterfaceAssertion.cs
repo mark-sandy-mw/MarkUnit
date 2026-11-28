@@ -6,18 +6,18 @@ using System.Reflection;
 namespace MarkUnit.Classes
 {
     internal class InterfaceAssertion
-        : AssertionBase<IInterface, IInterfaceAssertion, IInterfaceAssertionChain>,
+        : AssertionBase<IClassInfo, IInterfaceAssertion, IInterfaceAssertionChain>,
          IInterfaceAssertion
     {
         private const string InterfacePrefixPattern = "(^.*$)";
         private const string InterfacePrefixReplacement = "I$1";
 
-        public InterfaceAssertion(IAssertionVerifier<IInterface> verifier) : base(verifier)
+        public InterfaceAssertion(IAssertionVerifier<IClassInfo> verifier) : base(verifier)
         {
             Chain = new InterfaceAssertionChain(this, Check);
         }
 
-        public InterfaceAssertion(IItemSet<IInterface> items, bool negateAssertion)
+        public InterfaceAssertion(IItemSet<IClassInfo> items, bool negateAssertion)
             : this(CreateVerifier(items, negateAssertion)) { }
 
         public IInterfaceAssertionChain HasName(Expression<Predicate<string>> nameFilter)

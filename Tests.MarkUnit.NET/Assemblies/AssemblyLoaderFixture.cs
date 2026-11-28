@@ -36,7 +36,7 @@ namespace Tests.MarkUnit.Assemblies
             var actualAssembly=sut.LoadAssembly(fullPathNameToAssembly);
             
             // Assert
-            Assert.AreSame(thisAssembly,actualAssembly.Assembly);
+            Assert.AreSame(thisAssembly,actualAssembly.Reflected);
         }
 
         Mock<IAssembly> CreateAssemblyMock(string location, string fullName)
@@ -101,7 +101,7 @@ namespace Tests.MarkUnit.Assemblies
             var actualAssembly=sut.LoadAssembly(thisAssembly);
             
             // Assert
-            Assert.AreSame(thisAssembly,actualAssembly.Assembly);
+            Assert.AreSame(thisAssembly,actualAssembly.Reflected);
         }
     }
 }

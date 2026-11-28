@@ -13,7 +13,7 @@ namespace Tests.MarkUnit.Classes
     [TestClass]
     public class ClassDependencyAnalyzerFixture
     {
-        private MarkUnitClass _classInfo;
+        private ClassInfo _classInfo;
         private ClassDependencyAnalyzer _sut;
 
         [TestInitialize]
@@ -23,8 +23,8 @@ namespace Tests.MarkUnit.Classes
              _sut=new ClassDependencyAnalyzer(assemblyLoaderMock.Object);
 
             var classToExamine = typeof(TestClass);
-            IAssemblyInfo assembly=new MarkUnitAssembly(classToExamine.Assembly);
-            _classInfo=new MarkUnitClass(assembly, classToExamine);
+            IAssemblyInfo assembly=new AssemblyInfo(classToExamine.Assembly);
+            _classInfo=new ClassInfo(assembly, classToExamine);
 
         }
         [TestMethod]

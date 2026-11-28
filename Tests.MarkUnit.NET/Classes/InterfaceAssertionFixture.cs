@@ -10,10 +10,10 @@ namespace Tests.MarkUnit.Classes
     [TestClass]
     public class InterfaceAssertionFixture
     {
-        private Predicate<IInterface> _savedPredicate;
+        private Predicate<IClassInfo> _savedPredicate;
 
-        private readonly Mock<IInterface> _mockClass1 = new Mock<IInterface>();
-        private readonly Mock<IInterface> _mockClass2 = new Mock<IInterface>();
+        private readonly Mock<IClassInfo> _mockClass1 = new Mock<IClassInfo>();
+        private readonly Mock<IClassInfo> _mockClass2 = new Mock<IClassInfo>();
 
         [TestMethod]
         public void HasNameBasedOnClassName_Should_MatchPatternComputedFromClassType()
@@ -77,8 +77,8 @@ namespace Tests.MarkUnit.Classes
          public void IsDeclaredInAssembly_Should_MatchAnyInterfaceThatIsDeclaredInAssemblyMatchingFilter()
         {
             // Arrange
-            var mockClass1 = new Mock<IInterface>();
-            var mockClass2 = new Mock<IInterface>();
+            var mockClass1 = new Mock<IClassInfo>();
+            var mockClass2 = new Mock<IClassInfo>();
             SetupClass<Class1>(mockClass1, "A", 1);
             SetupClass<MainAssemblySource>(mockClass2, "B", 2);
             var sut = CreateSystemUnderTest(mockClass1.Object, mockClass2.Object);
@@ -95,8 +95,8 @@ namespace Tests.MarkUnit.Classes
           public void IsDeclaredInAssemblyMatching_Should_MatchAnyInterfaceThatIsDeclaredInAssemblyMatchingGivenPattern()
         {
             // Arrange
-            var mockClass1 = new Mock<IInterface>();
-            var mockClass2 = new Mock<IInterface>();
+            var mockClass1 = new Mock<IClassInfo>();
+            var mockClass2 = new Mock<IClassInfo>();
             SetupClass<Class1>(mockClass1, "A", 1);
             SetupClass<MainAssemblySource>(mockClass2, "B", 2);
             var sut = CreateSystemUnderTest(mockClass1.Object, mockClass2.Object);
@@ -110,13 +110,13 @@ namespace Tests.MarkUnit.Classes
             Assert.IsFalse(_savedPredicate(mockClass2.Object));
         }
 
-        private void SetupClass<T>(Mock<IInterface> mock, string name, int index)
+        private void SetupClass<T>(Mock<IClassInfo> mock, string name, int index)
         {
             mock.SetupGet(c => c.Name).Returns("A");
             var assemblyMock = new Mock<IAssemblyInfo>();
             assemblyMock.SetupGet(a => a.Name).Returns("Assembly" + index);
             var assembly1 = assemblyMock.Object;
-            mock.SetupGet(c => c.AssemblyInfo).Returns(assembly1);
+            mock.SetupGet(c => c.Assembly).Returns(assembly1);
             mock.SetupGet(c => c.Name).Returns(name);
             mock.SetupGet(c => c.ClassType).Returns(typeof(T));
         }
@@ -138,11 +138,11 @@ namespace Tests.MarkUnit.Classes
         {
             return CreateSystemUnderTest(_mockClass1.Object, _mockClass2.Object);
         }
-        private InterfaceAssertion CreateSystemUnderTest(IInterface class1, IInterface class2)
+        private InterfaceAssertion CreateSystemUnderTest(IClassInfo class1, IClassInfo class2)
         {
-            var verifierMock = new Mock<IAssertionVerifier<IInterface>>(MockBehavior.Loose);
-            verifierMock.Setup(v => v.AppendCondition(It.IsAny<Predicate<IInterface>>())).Callback<Predicate<IInterface>>(p => _savedPredicate = p);
-            var filter = new ItemSet<IInterface>(new[] {class1, class2});
+            var verifierMock = new Mock<IAssertionVerifier<IClassInfo>>(MockBehavior.Loose);
+            verifierMock.Setup(v => v.AppendCondition(It.IsAny<Predicate<IClassInfo>>())).Callback<Predicate<IClassInfo>>(p => _savedPredicate = p);
+            var filter = new ItemSet<IClassInfo>(new[] {class1, class2});
             verifierMock.SetupGet(v => v.Items).Returns(filter);
             var sut = new InterfaceAssertion(verifierMock.Object);
             return sut;

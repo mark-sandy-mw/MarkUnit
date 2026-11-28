@@ -80,9 +80,7 @@
     <Compile Include="Classes\InterfaceAssertionFixture.cs" />
     <Compile Include="Classes\ClassSubjectFixture.cs" />
     <Compile Include="Classes\ClassAssertionFixture.cs" />
-    <Compile Include="Classes\ClassToInterfaceItemSetFixture.cs" />
     <Compile Include="Classes\InterfaceSubjectFixture.cs" />
-    <Compile Include="Classes\MarkUnitInterfaceFixture.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SolutionFixture.cs" />
     <Compile Include="StringHelperFixture.cs" />

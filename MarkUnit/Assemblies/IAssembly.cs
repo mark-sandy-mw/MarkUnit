@@ -5,7 +5,8 @@ namespace MarkUnit.Assemblies
 {
     public interface IAssembly
     {
-        Assembly Assembly { get; }
+        /// <summary>The wrapped <see cref="System.Reflection.Assembly"/>.</summary>
+        Assembly Native { get; }
         string FullName { get; }
         string Location { get; }
         Type[] GetTypes();
@@ -16,20 +17,20 @@ namespace MarkUnit.Assemblies
     {
         public AssemblyWrapper(Assembly assembly)
         {
-            Assembly = assembly;
+            Native = assembly;
         }
 
-        public Assembly Assembly { get; }
-        public string FullName => Assembly.FullName;
-        public string Location => Assembly.Location;
+        public Assembly Native { get; }
+        public string FullName => Native.FullName;
+        public string Location => Native.Location;
         public Type[] GetTypes()
         {
-            return Assembly.GetTypes();
+            return Native.GetTypes();
         }
 
         public AssemblyName[] GetReferencedAssemblies()
         {
-            return Assembly.GetReferencedAssemblies();
+            return Native.GetReferencedAssemblies();
         }
     }
 }

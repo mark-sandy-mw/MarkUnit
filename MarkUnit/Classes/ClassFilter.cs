@@ -51,19 +51,19 @@ namespace MarkUnit.Classes
         {
             PredicateString.Add($"is declared in an assembly matching {assemblyFilter}");
             var predicate = assemblyFilter.Compile();
-            return AppendCondition(c => predicate(c.AssemblyInfo.Assembly.Assembly));
+            return AppendCondition(c => predicate(c.Assembly.Reflected.Native));
         }
 
         public IClassFilterChain IsDeclaredInAssemblyMatching(string pattern)
         {
             PredicateString.Add($"is declared in an assembly matching '{pattern}'");
-            return AppendCondition(c => c.AssemblyInfo.Name.Matches(pattern));
+            return AppendCondition(c => c.Assembly.Name.Matches(pattern));
         }
 
         public IClassFilterChain IsDeclaredInAssemblyNamed(string name)
         {
             PredicateString.Add($"is declared in an assembly named '{name}'");
-            return AppendCondition(c => c.AssemblyInfo.Name == name);
+            return AppendCondition(c => c.Assembly.Name == name);
         }
 
         public IClassFilterChain Is(Expression<Predicate<Type>> typeFilter)

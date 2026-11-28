@@ -26,13 +26,13 @@ namespace MarkUnit.Classes
         {
             PredicateString.Add($"be declared in an assembly matching {assemblyFilter}");
             var predicate = assemblyFilter.Compile();
-            return AppendCondition(c => predicate(c.AssemblyInfo.Assembly.Assembly));
+            return AppendCondition(c => predicate(c.Assembly.Reflected.Native));
         }
 
         public IClassAssertionChain BeDeclaredInAssemblyMatching(string pattern)
         {
             PredicateString.Add($"be declared in an assembly matching '{pattern}'");
-            return AppendCondition(c => c.AssemblyInfo.Name.Matches(pattern));
+            return AppendCondition(c => c.Assembly.Name.Matches(pattern));
         }
 
         public IClassAssertionChain BeDeclaredInNamespaceMatching(string pattern)
@@ -75,7 +75,7 @@ namespace MarkUnit.Classes
         public IClassAssertionChain ReferenceNamespacesMatching(string pattern)
         {
             PredicateString.Add($"reference a namespace matching '{pattern}'");
-            return AppendCondition(c => c.ReferencedNameSpaces.Any(n => n.Matches(pattern)));
+            return AppendCondition(c => c.ReferencedNamespaces.Any(n => n.Matches(pattern)));
         }
 
         public IClassAssertionChain UseClassWithNameBasedOnClassName(string classNamePattern, string replacement)

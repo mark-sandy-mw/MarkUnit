@@ -6,7 +6,7 @@
 
         public InterfaceSubject(IAssertionVerifier<IClassInfo> verifier)
         {
-            _interfaceAssertion = new InterfaceAssertion(new ClassToInterfaceItemSet(verifier.Items), false);
+            _interfaceAssertion = new InterfaceAssertion(verifier.Items, false);
         }
 
         public IInterfaceAssertion That()

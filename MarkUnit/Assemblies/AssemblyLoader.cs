@@ -50,16 +50,16 @@ namespace MarkUnit.Assemblies
         public IAssemblyInfo LoadAssembly(IAssembly assembly)
         {
             if (assembly == null) return null;
-            if (!_assemblies.TryGetValue(assembly.FullName, out var result))
-            {
-                result = new MarkUnitAssembly(assembly);
-                _assemblies.Add(assembly.FullName, result);
-                result.ReferencedAssemblies = assembly.GetReferencedAssemblies()
-                    .Select(LoadReferencedAssembly)
-                    .Where(a => a != null)
-                    .ToArray();
-            }
+            if (_assemblies.TryGetValue(assembly.FullName, out var cached))
+                return cached;
 
+            // Register before loading the references, so reference cycles end at the cache.
+            var result = new AssemblyInfo(assembly);
+            _assemblies.Add(assembly.FullName, result);
+            result.ReferencedAssemblies = assembly.GetReferencedAssemblies()
+                .Select(LoadReferencedAssembly)
+                .Where(a => a != null)
+                .ToArray();
             return result;
         }
 
@@ -79,7 +79,7 @@ namespace MarkUnit.Assemblies
 
         private Assembly ResolveReflectionOnlyAssembly(object sender, ResolveEventArgs args)
         {
-            return LoadByFullName(args.Name)?.Assembly;
+            return LoadByFullName(args.Name)?.Native;
         }
 
         private IAssembly LoadByLocation(string location)

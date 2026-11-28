@@ -108,7 +108,7 @@ namespace MarkUnit.Classes
         {
             if (!_classes.TryGetValue(type, out IClassInfo result))
             {
-                result = new MarkUnitClass(_assemblyLoader.LoadAssembly(new AssemblyWrapper(type.Assembly)), type);
+                result = new ClassInfo(_assemblyLoader.LoadAssembly(new AssemblyWrapper(type.Assembly)), type);
             }
 
             return result;

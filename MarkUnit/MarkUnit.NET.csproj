@@ -46,7 +46,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Assemblies\ArchUnitAssembly.cs" />
+    <Compile Include="Assemblies\AssemblyInfo.cs" />
     <Compile Include="Assemblies\AssemblyFilter.cs" />
     <Compile Include="Assemblies\AssemblyAssertionChain.cs" />
     <Compile Include="Assemblies\AssemblyAssertion.cs" />
@@ -66,12 +66,10 @@
     <Compile Include="Classes\ClassDependencyAnalyzer.cs" />
     <Compile Include="Classes\ClassAssertionChain.cs" />
     <Compile Include="Classes\InterfaceAssertion.cs" />
-    <Compile Include="Classes\ClassToInterfaceItemSet.cs" />
     <Compile Include="Classes\IClassDependencyAnalyzer.cs" />
     <Compile Include="Classes\IInterfaceAssertion.cs" />
     <Compile Include="Classes\IClassAssertionChain.cs" />
     <Compile Include="Classes\INegatable.cs" />
-    <Compile Include="Classes\IInterface.cs" />
     <Compile Include="Classes\IInterfaceSubject.cs" />
     <Compile Include="Classes\IClassFilterChain.cs" />
     <Compile Include="ItemSet.cs" />
@@ -84,7 +82,7 @@
     <Compile Include="FilterBase.cs" />
     <Compile Include="FilterChainBase.cs" />
     <Compile Include="AssertionVerifier.cs" />
-    <Compile Include="Classes\MarkUnitClass.cs" />
+    <Compile Include="Classes\ClassInfo.cs" />
     <Compile Include="Classes\ClassAssertion.cs" />
     <Compile Include="Classes\ClassSource.cs" />
     <Compile Include="Classes\ClassSubject.cs" />
