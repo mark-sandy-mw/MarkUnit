@@ -43,8 +43,7 @@ namespace MarkUnit.Classes
         public IClassFilterChain IsDerivedFrom(Type type)
         {
             PredicateString.Add($"is derived from {type}");
-            var predicate = CreateClassPredicate(type);
-            return AppendCondition(c => predicate(c.ClassType));
+            return AppendCondition(c => c.ClassType.IsDerivedFrom(type));
         }
 
         public IClassFilterChain IsDeclaredInAssembly(Expression<Predicate<Assembly>> assemblyFilter)
@@ -64,6 +63,12 @@ namespace MarkUnit.Classes
         {
             PredicateString.Add($"is declared in an assembly named '{name}'");
             return AppendCondition(c => c.Assembly.Name == name);
+        }
+
+        public IClassFilterChain IsDeclaredInNamespaceMatching(string pattern)
+        {
+            PredicateString.Add($"is declared in a namespace matching '{pattern}'");
+            return AppendCondition(c => c.Namespace.Matches(pattern));
         }
 
         public IClassFilterChain Is(Expression<Predicate<Type>> typeFilter)
@@ -91,37 +96,6 @@ namespace MarkUnit.Classes
             var ad = classType.GetCustomAttributesData();
             var result = ad.Any(a => a.AttributeType.ToString() == attributeType.ToString());
             return result;
-        }
-
-        private static Predicate<Type> CreateClassPredicate(Type classType)
-         {
-             Predicate<Type> predicate;
-            if (classType.IsGenericType)
-            {
-                predicate = t => IsSubclassOfRawGeneric(classType, t);
-            }
-            else
-            {
-                predicate = t => t.IsSubclassOf(classType);
-            }
-
-            return predicate;
-        }
-
-        private static bool IsSubclassOfRawGeneric(Type generic, Type toCheck)
-        {
-            while (toCheck != null && toCheck != typeof(object))
-            {
-                var currentType = toCheck.IsGenericType ? toCheck.GetGenericTypeDefinition() : toCheck;
-                if (generic == currentType)
-                {
-                    return true;
-                }
-
-                toCheck = toCheck.BaseType;
-            }
-
-            return false;
         }
     }
 }

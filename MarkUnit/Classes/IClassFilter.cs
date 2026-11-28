@@ -21,6 +21,7 @@ namespace MarkUnit.Classes
         IClassFilterChain IsDeclaredInAssembly(Expression<Predicate<Assembly>> assemblyFilter);
         IClassFilterChain IsDeclaredInAssemblyMatching(string pattern);
         IClassFilterChain IsDeclaredInAssemblyNamed(string name);
+        IClassFilterChain IsDeclaredInNamespaceMatching(string pattern);
 
         IClassFilterChain IsDerivedFrom<TClass>()
             where TClass : class;

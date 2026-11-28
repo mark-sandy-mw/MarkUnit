@@ -31,6 +31,7 @@ namespace MarkUnit
         /// <summary>Negates the next filter condition and stays on the filter stage (without adding "and").</summary>
         public TFilter Not()
         {
+            PredicateString.Add("not");
             Items.Negate();
             // Every subclass implements TFilter (e.g. ClassFilter : IClassFilter).
             return (TFilter)(object)this;

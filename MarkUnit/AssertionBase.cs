@@ -35,11 +35,13 @@ namespace MarkUnit
             return Chain;
         }
 
+        /// <summary>Negates the next assertion and stays on the assertion stage (without adding "and").</summary>
         public TAssertion Not()
         {
             PredicateString.Add("not");
             Verifier.Negate();
-            return Chain.And();
+            // Every subclass implements TAssertion (e.g. ClassAssertion : IClassAssertion).
+            return (TAssertion)(object)this;
         }
 
         public void Check()

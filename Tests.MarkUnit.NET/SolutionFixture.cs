@@ -92,6 +92,35 @@ namespace Tests.MarkUnit
             StringAssert.Contains(exception.Message, nameof(TestResultLoggerFixture));
         }
 
+        public class SampleBase { }
+
+        public class SampleDerivedFromBase : SampleBase { }
+
+        [TestMethod]
+        public void IsDerivedFrom_Should_MatchReflectionOnlyLoadedClasses()
+        {
+            // The classes under test are loaded reflection-only, typeof(SampleBase) normally:
+            // the comparison must not rely on Type identity.
+            var rule = CreateSolutionOfThisTestAssembly()
+                .EachClass().That().IsDerivedFrom<SampleBase>()
+                .Should().HaveNameMatching("SomethingElse");
+
+            var exception = Assert.ThrowsException<TestNotPassedException>(() => rule.Check());
+            StringAssert.Contains(exception.Message, nameof(SampleDerivedFromBase));
+        }
+
+        [TestMethod]
+        public void RuleText_Should_ContainNot_ForFilterAndAssertion()
+        {
+            var rule = CreateSolutionOfThisTestAssembly()
+                .EachClass().That().Not().HasNameMatching("*Fixture")
+                .Should().Not().HaveNameMatching(nameof(SampleDerivedFromBase));
+
+            var exception = Assert.ThrowsException<TestNotPassedException>(() => rule.Check());
+            StringAssert.Contains(exception.Message,
+                "Each class that not has a name matching '*Fixture' should not have a name matching 'SampleDerivedFromBase'");
+        }
+
         private static Solution CreateSolutionOfThisTestAssembly()
         {
             return Solution.Create().FromMainAssembly(typeof(SolutionFixture).Assembly).Matching("Tests.MarkUnit");

@@ -37,6 +37,20 @@ namespace Tests.MarkUnit.Classes
         }
 
         [TestMethod]
+        public void IsDeclaredInNamespaceMatching_Should_FilterByPattern()
+        {
+            var classFilter=new ItemSet<IClassInfo>(CreateSampleClasses());
+            _mockClass1.SetupGet(c => c.Namespace).Returns("XY.Domain");
+            _mockClass2.SetupGet(c => c.Namespace).Returns("XY.Data");
+            _mockClass3.SetupGet(c => c.Namespace).Returns("XY.Domain.Model");
+            var sut = new ClassFilter(classFilter, false);
+
+            sut.IsDeclaredInNamespaceMatching("XY.Domain*");
+
+            CollectionAssert.AreEquivalent(new[] {"A", "C"}, classFilter.FilteredItems.Select(c => c.Name).ToArray());
+        }
+
+        [TestMethod]
         public void ImplementsInterface_Should_FilterByImplementedInterface()
         {
             var classFilter=new ItemSet<IClassInfo>(CreateSampleClasses());
