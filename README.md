@@ -42,5 +42,5 @@ The last method to call must be 'Check()'. It evaluates the constraint and, if i
 Method names follow one convention:
 
 * Filters after `That()` are third person (`HasName…`, `IsDeclaredIn…`, `Implements…`), assertions after `Should()` are plural (`HaveName…`, `BeDeclaredIn…`, `Implement…`).
-* `X(expression)` takes a predicate, `XMatching("pattern")` a wildcard pattern (`*` at the start and/or end; case-insensitive), `XNamed("name")` an exact name.
+* `X(expression)` takes a predicate, `XMatching("pattern")` a wildcard pattern (`*` matches any characters, anywhere, e.g. `"XY.*.Services"`; case-insensitive), `XNamed("name")` an exact name.
 * `…BasedOnClassName(…)` compares a name with one computed from the class name, e.g. `Should().ImplementInterface().That().HasNameBasedOnClassName()` for `MyClass : IMyClass`.

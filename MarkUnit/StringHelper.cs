@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Concurrent;
 using System.Linq;
 using System.Text.RegularExpressions;
 
@@ -16,29 +17,27 @@ namespace MarkUnit
             return name.Matches(expectedName);
         }
 
+        private static readonly ConcurrentDictionary<string, Regex> WildcardRegexes = new ConcurrentDictionary<string, Regex>();
+
+        /// <summary>
+        /// Case-insensitive wildcard match of the whole <paramref name="text"/>: <c>*</c> matches any (possibly empty)
+        /// sequence of characters anywhere in the pattern, every other character matches itself.
+        /// An empty pattern matches everything.
+        /// </summary>
         public static bool Matches(this string text, string pattern)
         {
-            if (string.IsNullOrEmpty(pattern) || pattern == "*")
+            if (string.IsNullOrEmpty(pattern))
             {
                 return true;
             }
 
-            if (string.IsNullOrEmpty(text))
-            {
-                return false;
-            }
+            return WildcardRegexes.GetOrAdd(pattern, CreateWildcardRegex).IsMatch(text ?? string.Empty);
+        }
 
-            var start = pattern[0] == '*' ? 1 : 0;
-            var end = pattern.LastOrDefault() == '*' ? 1 : 0;
-            var p = pattern.Substring(start, pattern.Length - start - end);
-            switch (2 * start + end)
-            {
-                case 0: return string.Equals(text, p, StringComparison.CurrentCultureIgnoreCase);
-                case 1: return text.StartsWith(p, StringComparison.CurrentCultureIgnoreCase);
-                case 2: return text.EndsWith(p, StringComparison.CurrentCultureIgnoreCase);
-                case 3: return text.IndexOf(p, StringComparison.CurrentCultureIgnoreCase) >= 0;
-                default: throw new InvalidOperationException("invalid code");
-            }
+        private static Regex CreateWildcardRegex(string pattern)
+        {
+            var regex = "^" + Regex.Escape(pattern).Replace(@"\*", ".*") + "$";
+            return new Regex(regex, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Singleline);
         }
     }
 
