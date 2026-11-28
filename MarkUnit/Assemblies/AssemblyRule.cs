@@ -7,18 +7,15 @@ namespace MarkUnit.Assemblies
 {
     internal class AssemblyRule
         : RuleBase<IAssemblyInfo, IAssemblyTestCondition, IAssemblyRule>,
-          IInternalAssemblyTestCondition
+          IAssemblyTestCondition
     {
         public AssemblyRule(IAssertionVerifier<IAssemblyInfo> verifier) : base(verifier)
         {
-            LogicalLink = new AssemblyLogicalLink(this);
+            LogicalLink = new AssemblyLogicalLink(this, Check);
         }
 
         public AssemblyRule(IFilter<IAssemblyInfo> items, bool negateAssertion)
-            : base(items, negateAssertion)
-        {
-            LogicalLink = new AssemblyLogicalLink(this);
-        }
+            : this(CreateVerifier(items, negateAssertion)) { }
         
         public IAssemblyRule ReferenceAssembly(string name)
         {

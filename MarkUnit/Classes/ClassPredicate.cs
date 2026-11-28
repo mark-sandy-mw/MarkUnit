@@ -1,24 +1,20 @@
-﻿using System.Runtime.CompilerServices;
-
-namespace MarkUnit.Classes
+﻿namespace MarkUnit.Classes
 {
     internal class ClassPredicate : IClassPredicate
     {
         private readonly IClassCollectionFactory _classCollectionFactory;
         private readonly IClassCollector _classCollector;
-        private readonly bool _negate;
-        private readonly bool _not;
+        private readonly Quantifier _quantifier;
 
-        public ClassPredicate(IClassCollector classCollector, bool negate, bool not)
-        : this(classCollector,negate,not,new ClassCollectionFactory())
+        public ClassPredicate(IClassCollector classCollector, Quantifier quantifier)
+            : this(classCollector, quantifier, new ClassCollectionFactory())
         {
         }
 
-        public ClassPredicate(IClassCollector classCollector, bool negate, bool not,IClassCollectionFactory classCollectionFactory)
+        public ClassPredicate(IClassCollector classCollector, Quantifier quantifier, IClassCollectionFactory classCollectionFactory)
         {
             _classCollector = classCollector;
-            _negate = negate;
-            _not = not;
+            _quantifier = quantifier;
             _classCollectionFactory = classCollectionFactory;
         }
 
@@ -30,7 +26,7 @@ namespace MarkUnit.Classes
         private IClassCollection ThatOrWhich(string word)
         {
             PredicateString.Add(word);
-            return _classCollectionFactory.Create(_classCollector, _negate, _not);
+            return _classCollectionFactory.Create(_classCollector, _quantifier);
         }
 
         public IClassCollection Which()

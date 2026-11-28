@@ -8,12 +8,20 @@ namespace Tests.MarkUnit.Assemblies
     public class AssemblyLogicalLinkFixture
     {
         [TestMethod]
-        public void Check_Should_CallCheckOfFollowUp()
+        public void Check_Should_InvokeCheckCallback()
         {
-            var followUpMock = new Mock<IInternalAssemblyTestCondition>(MockBehavior.Loose);
-            var sut=new AssemblyLogicalLink(followUpMock.Object);
+            var checkCount = 0;
+            var sut = new AssemblyLogicalLink(new Mock<IAssemblyTestCondition>().Object, () => checkCount++);
             sut.Check();
-            followUpMock.Verify(f=>f.Check(),Times.Once);
+            Assert.AreEqual(1, checkCount);
+        }
+
+        [TestMethod]
+        public void And_Should_ReturnAssertion()
+        {
+            var assertion = new Mock<IAssemblyTestCondition>().Object;
+            var sut = new AssemblyLogicalLink(assertion, () => { });
+            Assert.AreSame(assertion, sut.And());
         }
     }
 }

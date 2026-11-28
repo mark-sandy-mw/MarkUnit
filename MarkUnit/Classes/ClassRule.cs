@@ -6,17 +6,15 @@ using System.Text.RegularExpressions;
 
 namespace MarkUnit.Classes
 {
-    internal class ClassRule : RuleBase<IClassInfo, IClassTestCondition,IClassRule>, IInternalClassTestCondition
+    internal class ClassRule : RuleBase<IClassInfo, IClassTestCondition,IClassRule>, IClassTestCondition
     {
         public ClassRule(IAssertionVerifier<IClassInfo> verifier) : base(verifier)
         {
-            LogicalLink = new ClassLogicalLink(this);
+            LogicalLink = new ClassLogicalLink(this, Check);
         }
 
-        public ClassRule(IFilter<IClassInfo> items, bool negateAssertion) : base(items, negateAssertion)
-        {
-            LogicalLink = new ClassLogicalLink(this);
-        }
+        public ClassRule(IFilter<IClassInfo> items, bool negateAssertion)
+            : this(CreateVerifier(items, negateAssertion)) { }
          
         public IClassRule HaveNameMatching(string pattern)
         {

@@ -4,10 +4,7 @@
         : FilterConditionBase<IAssemblyCollection, IAssemblyTestCondition, IAssemblyInfo>,
           IReducedAssemblyCollection
     {
-        public AssemblyFilterCondition(IAssemblyCollection condition, IFilter<IAssemblyInfo> filter, bool negate)
-            : base(condition, filter, negate)
-        {
-            CeateAssertionFunc = (f, b) => new AssemblyRule(f, b);
-        }
+        public AssemblyFilterCondition(IAssemblyCollection condition, IFilter<IAssemblyInfo> filter, bool negateAssertion)
+            : base(condition, filter, negateAssertion, (items, negate) => new AssemblyRule(items, negate)) { }
     }
 }

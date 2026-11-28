@@ -1,20 +1,12 @@
-﻿namespace MarkUnit.Assemblies
+﻿using System;
+
+namespace MarkUnit.Assemblies
 {
     internal class AssemblyLogicalLink
-        : LogicalLink<IAssemblyTestCondition>,
+        : AssertionChain<IAssemblyTestCondition>,
           IAssemblyRule
     {
-        private readonly IInternalAssemblyTestCondition _followUp;
-
-        public AssemblyLogicalLink(IInternalAssemblyTestCondition followUp)
-            : base(followUp)
-        {
-            _followUp = followUp;
-        }
-
-        public void Check()
-        {
-            _followUp.Check();
-        }
+        public AssemblyLogicalLink(IAssemblyTestCondition assertion, Action check)
+            : base(assertion, check) { }
     }
 }

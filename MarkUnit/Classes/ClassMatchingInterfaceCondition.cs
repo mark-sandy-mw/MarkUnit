@@ -7,18 +7,15 @@ namespace MarkUnit.Classes
 {
     internal class ClassMatchingInterfaceCondition
         : RuleBase<IInterface, IClassMatchingInterfaceCondition, IClassMatchingInterfaceRule>,
-         IInternalClassMatchingInterfaceCondition
+         IClassMatchingInterfaceCondition
     {
         public ClassMatchingInterfaceCondition(IAssertionVerifier<IInterface> verifier) : base(verifier)
         {
-            LogicalLink = new ClassMatchingInterfaceLogicalLink(this);
+            LogicalLink = new ClassMatchingInterfaceLogicalLink(this, Check);
         }
 
         public ClassMatchingInterfaceCondition(IFilter<IInterface> items, bool negateAssertion)
-            : base(items, negateAssertion)
-        {
-            LogicalLink = new ClassMatchingInterfaceLogicalLink(this);
-        }
+            : this(CreateVerifier(items, negateAssertion)) { }
 
         public IClassMatchingInterfaceRule HasMatchingName(Expression<Func<Type, string>> typeFilterExpression)
         {
@@ -92,20 +89,10 @@ namespace MarkUnit.Classes
     public interface IClassMatchingInterfaceRule :  IRule<IClassMatchingInterfaceCondition>, ICheckable{}
 
     internal class ClassMatchingInterfaceLogicalLink
-        : LogicalLink<IClassMatchingInterfaceCondition>,
-            IClassMatchingInterfaceRule
+        : AssertionChain<IClassMatchingInterfaceCondition>,
+          IClassMatchingInterfaceRule
     {
-        private readonly IInternalClassMatchingInterfaceCondition _followUp;
-
-        public ClassMatchingInterfaceLogicalLink(IInternalClassMatchingInterfaceCondition followUp) : base(followUp)
-        {
-            _followUp = followUp;
-        }
-
-
-        public void Check()
-        {
-            _followUp.Check();
-        }
+        public ClassMatchingInterfaceLogicalLink(IClassMatchingInterfaceCondition assertion, Action check)
+            : base(assertion, check) { }
     }
 }

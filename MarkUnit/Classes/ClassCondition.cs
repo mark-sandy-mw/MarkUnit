@@ -9,10 +9,10 @@ namespace MarkUnit.Classes
         : TestCollectionBase<IClassInfo, IClassCollection, IClassTestCondition, IReducedClassCollection>,
           IClassCollection
     {
-        public ClassCondition(IFilter<IClassInfo> classFilter, bool negate)
+        public ClassCondition(IFilter<IClassInfo> classFilter, bool negateAssertion)
             : base(classFilter)
         {
-            FilterCondition = new ClassFilterCondition(this, classFilter, negate);
+            FilterCondition = new ClassFilterCondition(this, classFilter, negateAssertion);
         }
 
         public IReducedClassCollection HasName(Expression<Predicate<string>> nameFilterExpression)

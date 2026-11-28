@@ -39,7 +39,7 @@ namespace MarkUnit
 
         public Solution WithImmediateCheck()
         {
-            _immediateCheck = true;
+            Instances.ImmediateCheck = true;
             return this;
         }
         public static Solution Create(string path, string pattern=null)
@@ -51,7 +51,6 @@ namespace MarkUnit
         }
 
         private   IAssemblyCollector _assemblyCollector;
-        private bool _immediateCheck=false;
 
         public Solution(IAssemblyCollector assemblyCollector)
         {
@@ -59,51 +58,52 @@ namespace MarkUnit
         
         }
 
-        private IAssemblyPredicate CreateAssembly(bool negate, bool not)
+        private IAssemblyPredicate CreateAssembly(Quantifier quantifier)
         {
-            return new AssemblyPredicate(_assemblyCollector, negate,not);
+            return new AssemblyPredicate(_assemblyCollector, quantifier);
         }
 
         public IAssemblyPredicate NoAssembly()
         {
             PredicateString.Start("No assembly");
-            return CreateAssembly(true, false);
+            return CreateAssembly(Quantifier.No);
         }
 
         public IAssemblyPredicate EachAssembly()
         {
             PredicateString.Start("Each assembly");
-            return CreateAssembly(false, false);
+            return CreateAssembly(Quantifier.Each);
         }
 
-        private IClassPredicate CreateClass(bool negate, bool not)
+        private IClassPredicate CreateClass(Quantifier quantifier)
         {
             var classCollector = Instances.ClassCollector;
             classCollector.Assemblies=new Filter<IAssemblyInfo>(_assemblyCollector.SolutionAssemblies);
-            return new ClassPredicate(classCollector, negate,not);
+            return new ClassPredicate(classCollector, quantifier);
         }
 
         public IClassPredicate OnlyAClass()
         {
             PredicateString.Start("Only a class");
-            return CreateClass(true,true);
+            return CreateClass(Quantifier.Only);
         }
 
         public IAssemblyPredicate OnlyAnAssembly()
         {
             PredicateString.Start("Only an assembly");
-            return CreateAssembly(true,true);;
+            return CreateAssembly(Quantifier.Only);
         }
+
         public IClassPredicate EachClass()
         {
             PredicateString.Start("Each class");
-            return CreateClass(false,false);
+            return CreateClass(Quantifier.Each);
         }
 
         public IClassPredicate NoClass()
         {
             PredicateString.Start("No class");
-            return CreateClass(true,false);
+            return CreateClass(Quantifier.No);
         }
     }
 }

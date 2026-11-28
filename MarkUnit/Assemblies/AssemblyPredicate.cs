@@ -3,14 +3,12 @@
     public class AssemblyPredicate : IAssemblyPredicate
     {
         private readonly IAssemblyCollector _assemblyCollector;
-        private readonly bool _negate;
-        private readonly bool _not;
+        private readonly Quantifier _quantifier;
 
-        public AssemblyPredicate(IAssemblyCollector assemblyCollector, bool negate, bool not)
+        internal AssemblyPredicate(IAssemblyCollector assemblyCollector, Quantifier quantifier)
         {
             _assemblyCollector = assemblyCollector;
-            _negate = negate;
-            _not = not;
+            _quantifier = quantifier;
         }
 
         public IAssemblyCollection That()
@@ -28,8 +26,8 @@
             PredicateString.Add(word);
             var assemblies = _assemblyCollector.Get();
             var assemblyFilter = new Filter<IAssemblyInfo>(assemblies);
-            var result= new AssemblyCollection(assemblyFilter, _negate);
-            return _not ? result.Not() : result;
+            var result = new AssemblyCollection(assemblyFilter, _quantifier.NegatesAssertion());
+            return _quantifier.InvertsFilter() ? result.Not() : result;
         }
     }
 }

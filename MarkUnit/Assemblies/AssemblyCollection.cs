@@ -7,10 +7,10 @@ namespace MarkUnit.Assemblies
         : TestCollectionBase<IAssemblyInfo, IAssemblyCollection, IAssemblyTestCondition, IReducedAssemblyCollection>,
           IAssemblyCollection
     {
-        public AssemblyCollection(IFilter<IAssemblyInfo> assemblies, bool negate)
+        public AssemblyCollection(IFilter<IAssemblyInfo> assemblies, bool negateAssertion)
             : base(assemblies)
         {
-            FilterCondition = new AssemblyFilterCondition(this, assemblies, negate);
+            FilterCondition = new AssemblyFilterCondition(this, assemblies, negateAssertion);
         }
 
         public IReducedAssemblyCollection HasName(Expression<Predicate<string>> nameFilter)

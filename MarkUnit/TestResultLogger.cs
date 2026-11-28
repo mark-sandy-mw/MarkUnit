@@ -4,38 +4,34 @@ using System.Linq;
 
 namespace MarkUnit
 {
+    /// <summary>
+    /// Writes the result of a rule to the console and throws <see cref="TestNotPassedException"/>
+    /// when the rule fails, so that the hosting unit test fails too.
+    /// </summary>
     internal class TestResultLogger : ITestResultLogger
     {
+        private readonly bool _reportPassed;
+
+        /// <param name="reportPassed">false suppresses the output for passing rules (see <c>Solution.WithImmediateCheck()</c>).</param>
+        public TestResultLogger(bool reportPassed = true)
+        {
+            _reportPassed = reportPassed;
+        }
+
         public void LogTestsPassed()
         {
-            Console.WriteLine("Passed: " + PredicateString.Text);
+            if (_reportPassed)
+                Console.WriteLine("Passed: " + PredicateString.Text);
         }
 
         public void LogTestsFailed(IEnumerable<INamedComponent> errorItems)
         {
-            Console.WriteLine("Failed: " + PredicateString.Text);
-            Console.WriteLine("The following components fail the architectual predicate:");
-            Console.WriteLine(string.Join(", ", errorItems.Select(e => e.Name)));
-
+            var message = "Failed: " + PredicateString.Text + Environment.NewLine
+                          + "The following components fail the architectual predicate:" + Environment.NewLine
+                          + string.Join(", ", errorItems.Select(e => e.Name));
+            Console.WriteLine(message);
             Console.WriteLine();
-        }
-    }
-
-    internal class ThrowAssertionLogger : ITestResultLogger
-    {
-        public void LogTestsPassed()
-        {
-            Console.WriteLine("Passed: " + PredicateString.Text);
-        }
-
-        public void LogTestsFailed(IEnumerable<INamedComponent> errorItems)
-        {
-            Console.WriteLine("Failed: " + PredicateString.Text);
-            Console.WriteLine("The following components fail the architectual predicate:");
-            Console.WriteLine(string.Join(", ", errorItems.Select(e => e.Name)));
-
-            Console.WriteLine();
-            throw new TestNotPassedException();
+            throw new TestNotPassedException(message);
         }
     }
 }

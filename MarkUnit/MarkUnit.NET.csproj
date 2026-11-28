@@ -58,7 +58,6 @@
     <Compile Include="Assemblies\IAssemblyCollection.cs" />
     <Compile Include="Assemblies\IAssemblyUtils.cs" />
     <Compile Include="Assemblies\IAssemblyRule.cs" />
-    <Compile Include="Assemblies\IInternalAssemblyTestCondition.cs" />
     <Compile Include="Assemblies\IReducedAssemblyCollection.cs" />
     <Compile Include="Classes\IClassCollectionFactory.cs" />
     <Compile Include="RuleBase.cs" />
@@ -74,13 +73,13 @@
     <Compile Include="Classes\ICondition.cs" />
     <Compile Include="Classes\IInterface.cs" />
     <Compile Include="Classes\IInterfacePredicate.cs" />
-    <Compile Include="Classes\IInternalClassTestCondition.cs" />
     <Compile Include="Classes\IReducedClassCollection.cs" />
     <Compile Include="Filter.cs" />
     <Compile Include="IAssertionVerifier.cs" />
     <Compile Include="ICheckable.cs" />
-    <Compile Include="IInternalCheckable.cs" />
     <Compile Include="ILogicalLink.cs" />
+    <Compile Include="AssertionChain.cs" />
+    <Compile Include="Quantifier.cs" />
     <Compile Include="LogicalLink.cs" />
     <Compile Include="TestCollectionBase.cs" />
     <Compile Include="FilterConditionBase.cs" />

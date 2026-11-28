@@ -1,10 +1,5 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using MarkUnit.Classes;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using MarkUnit.Classes;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 
 namespace Tests.MarkUnit.Classes
@@ -13,12 +8,20 @@ namespace Tests.MarkUnit.Classes
     public class ClassLogicalLinkFixture
     {
         [TestMethod]
-        public void Check_Should_CallCheckOfFollowUp()
+        public void Check_Should_InvokeCheckCallback()
         {
-            var followUpMock = new Mock<IInternalClassTestCondition>(MockBehavior.Loose);
-            var sut=new ClassLogicalLink(followUpMock.Object);
+            var checkCount = 0;
+            var sut = new ClassLogicalLink(new Mock<IClassTestCondition>().Object, () => checkCount++);
             sut.Check();
-            followUpMock.Verify(f=>f.Check(),Times.Once);
+            Assert.AreEqual(1, checkCount);
+        }
+
+        [TestMethod]
+        public void And_Should_ReturnAssertion()
+        {
+            var assertion = new Mock<IClassTestCondition>().Object;
+            var sut = new ClassLogicalLink(assertion, () => { });
+            Assert.AreSame(assertion, sut.And());
         }
     }
 }

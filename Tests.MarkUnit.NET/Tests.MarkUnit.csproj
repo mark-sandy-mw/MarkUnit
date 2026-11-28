@@ -84,7 +84,9 @@
     <Compile Include="Classes\InterfacePredicateFixture.cs" />
     <Compile Include="Classes\MarkUnitInterfaceFixture.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SolutionFixture.cs" />
     <Compile Include="StringHelperFixture.cs" />
+    <Compile Include="TestResultLoggerFixture.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

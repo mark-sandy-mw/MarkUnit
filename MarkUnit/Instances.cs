@@ -30,11 +30,8 @@ namespace MarkUnit
 
         public static IAssertionVerifier<T> CreateAssertionVerifier<T>(IFilter<T> items, IFilter<T> assertions, bool negateAssertion) where T : INamedComponent
         {
-            ITestResultLogger testResultLogger=new TestResultLogger();
-            if (!ImmediateCheck)
-                return new AssertionVerifier<T>(items, assertions, negateAssertion, testResultLogger);
-            else
-                return new ImmediateCheckAssertionVerifier<T>(items, assertions, negateAssertion, testResultLogger);
+            var testResultLogger = new TestResultLogger(reportPassed: !ImmediateCheck);
+            return new AssertionVerifier<T>(items, assertions, negateAssertion, testResultLogger);
         }
     }
 }
