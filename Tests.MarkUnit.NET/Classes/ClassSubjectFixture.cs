@@ -11,21 +11,21 @@ namespace Tests.MarkUnit.Classes
         [TestMethod]
         public void That_Should_CreateClassFilterFromFactory()
         {
-            var classCollector = new Mock<IClassCollector>().Object;
+            var classSource = new Mock<IClassSource>().Object;
             var classFilterFactoryMock = new Mock<IClassFilterFactory>();
-            var sut = new ClassSubject(classCollector, Quantifier.Only, classFilterFactoryMock.Object);
+            var sut = new ClassSubject(classSource, Quantifier.Only, classFilterFactoryMock.Object);
             sut.That();
-            classFilterFactoryMock.Verify(x => x.Create(classCollector, Quantifier.Only), Times.Once);
+            classFilterFactoryMock.Verify(x => x.Create(classSource, Quantifier.Only), Times.Once);
         }
 
         [TestMethod]
         public void Which_Should_CreateClassFilterFromFactory()
         {
-            var classCollector = new Mock<IClassCollector>().Object;
+            var classSource = new Mock<IClassSource>().Object;
             var classFilterFactoryMock = new Mock<IClassFilterFactory>();
-            var sut = new ClassSubject(classCollector, Quantifier.Only, classFilterFactoryMock.Object);
+            var sut = new ClassSubject(classSource, Quantifier.Only, classFilterFactoryMock.Object);
             sut.Which();
-            classFilterFactoryMock.Verify(x => x.Create(classCollector, Quantifier.Only), Times.Once);
+            classFilterFactoryMock.Verify(x => x.Create(classSource, Quantifier.Only), Times.Once);
         }
     }
 }

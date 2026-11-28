@@ -14,30 +14,30 @@ using Moq;
 namespace Tests.MarkUnit.Classes
 {
     [TestClass()]
-    public class ClassCollectorFixture
+    public class ClassSourceFixture
     {
 
         [TestMethod()]
-        public void Get_Should_ExamineAllClassesFromAssemblies()
+        public void GetClasses_Should_AnalyzeAllClassesFromAssemblies()
         {
             var assemblyFilter=new Mock<IItemSet<IAssemblyInfo>>().Object; 
-            var classReaderMock = new Mock<IClassReader>();
+            var classLoaderMock = new Mock<IClassLoader>();
             var c1 = new Mock<IClassInfo>().Object;
             var c2 = new Mock<IClassInfo>().Object;
             var classes=new IClassInfo[]{c1,c2};
-            classReaderMock.Setup(c => c.LoadFromAssemblies(assemblyFilter)).Returns(classes);
-            var classInfoCollectorMock = new Mock<IClassInfoCollector>();
-            var examinedClasses = new List<IClassInfo>();
-            classInfoCollectorMock.Setup(c => c.Examine(It.IsAny<IClassInfo>())).Callback<IClassInfo>(c => examinedClasses.Add(c));
+            classLoaderMock.Setup(c => c.LoadFromAssemblies(assemblyFilter)).Returns(classes);
+            var dependencyAnalyzerMock = new Mock<IClassDependencyAnalyzer>();
+            var analyzedClasses = new List<IClassInfo>();
+            dependencyAnalyzerMock.Setup(c => c.Analyze(It.IsAny<IClassInfo>())).Callback<IClassInfo>(c => analyzedClasses.Add(c));
             
 
-            var sut=new ClassCollector(classReaderMock.Object,classInfoCollectorMock.Object);
+            var sut=new ClassSource(classLoaderMock.Object,dependencyAnalyzerMock.Object);
             sut.Assemblies=assemblyFilter;
 
-            var actualClasses=sut.Get().ToArray();
-            Assert.IsTrue(examinedClasses.Count==2);
-            Assert.IsTrue(examinedClasses.Contains(c1));
-            Assert.IsTrue(examinedClasses.Contains(c2));
+            var actualClasses=sut.GetClasses().ToArray();
+            Assert.IsTrue(analyzedClasses.Count==2);
+            Assert.IsTrue(analyzedClasses.Contains(c1));
+            Assert.IsTrue(analyzedClasses.Contains(c2));
 
             Assert.IsTrue(actualClasses.Length==2);
             Assert.IsTrue(actualClasses.Contains(c1));

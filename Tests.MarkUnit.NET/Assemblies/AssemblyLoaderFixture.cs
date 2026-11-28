@@ -11,13 +11,13 @@ using Moq;
 namespace Tests.MarkUnit.Assemblies
 {
     [TestClass()]
-    public class AssemblyReaderFixture
+    public class AssemblyLoaderFixture
     {
         [TestMethod()]
         public void AssemblyReader_Should_EnableReflectionOnlyLoad()
         {
-            var assemblyUtilMock = new Mock<IAssemblyUtils>();
-            var sut=new AssemblyReader(assemblyUtilMock.Object);
+            var assemblyUtilMock = new Mock<IReflectionApi>();
+            var sut=new AssemblyLoader(assemblyUtilMock.Object);
             assemblyUtilMock.Verify(x=>x.EnableReflectionOnlyLoad(It.IsAny<Func<object,ResolveEventArgs,Assembly>>()),Times.Once);
         }
 
@@ -25,12 +25,12 @@ namespace Tests.MarkUnit.Assemblies
         public void LoadAssembly_Should_LoadAssemblyByPathName_WhenCalledWithString()
         {
             // Arrange
-            var assemblyUtilMock = new Mock<IAssemblyUtils>();
+            var assemblyUtilMock = new Mock<IReflectionApi>();
             string fullPathNameToAssembly="Location";
 
             var thisAssembly = CreateAssemblyMock("L", "A").Object;
             assemblyUtilMock.Setup(x => x.LoadFrom(fullPathNameToAssembly)).Returns(thisAssembly);
-            var sut=new AssemblyReader(assemblyUtilMock.Object);
+            var sut=new AssemblyLoader(assemblyUtilMock.Object);
             
             // Act
             var actualAssembly=sut.LoadAssembly(fullPathNameToAssembly);
@@ -48,7 +48,7 @@ namespace Tests.MarkUnit.Assemblies
         }
 
         [TestMethod()]
-        public void Loadall_Should_LoadAssembliesOnlyOnce()
+        public void LoadWithReferences_Should_LoadAssembliesOnlyOnce()
         {
             string nameOfa1 = "A1";
             string nameOfa2 = "A2";
@@ -58,7 +58,7 @@ namespace Tests.MarkUnit.Assemblies
                 new AssemblyName(nameOfa2),
             };
             
-            var assemblyUtilMock = new Mock<IAssemblyUtils>();
+            var assemblyUtilMock = new Mock<IReflectionApi>();
             IAssembly a1=CreateAssemblyMock("L1",nameOfa1).Object;
 
 
@@ -71,7 +71,7 @@ namespace Tests.MarkUnit.Assemblies
             assemblyUtilMock.Setup(u => u.FileExists("filenameOfA1")).Returns(true);
             assemblyUtilMock.Setup(u => u.GetAssemblyNameInDirectory("AssemblyPath", a1.FullName)).Returns("filenameOfA1");
             assemblyUtilMock.Setup(u => u.LoadFrom("filenameOfA1")).Returns(a1);
-            var sut=new AssemblyReader(assemblyUtilMock.Object);
+            var sut=new AssemblyLoader(assemblyUtilMock.Object);
             sut.AssemblyPath = "AssemblyPath";
             var assemblyMock = CreateAssemblyMock("Location", "Assembly");
             var assembly = assemblyMock.Object;
@@ -79,8 +79,8 @@ namespace Tests.MarkUnit.Assemblies
             assemblyUtilMock.Setup(a => a.LoadFrom(assembly.Location)).Returns(assemblyMock.Object);
             assemblyMock.Setup(a => a.GetReferencedAssemblies()).Returns(twoAssemblyNames);
 
-            sut.Loadall(assembly);
-            sut.Loadall(assembly);
+            sut.LoadWithReferences(assembly);
+            sut.LoadWithReferences(assembly);
 
             assemblyUtilMock.Verify(u=>u.LoadFrom(assembly.Location),Times.Once);
             assemblyUtilMock.Verify(u=>u.Load(a1.FullName),Times.Never);
@@ -92,10 +92,10 @@ namespace Tests.MarkUnit.Assemblies
         public void LoadAssembly_Should_CreateAssemblyInfo_WhenCalledWithAssembly()
         {
             // Arrange
-            var assemblyUtilMock = new Mock<IAssemblyUtils>();
+            var assemblyUtilMock = new Mock<IReflectionApi>();
 
             var thisAssembly = CreateAssemblyMock("L", "A").Object;
-            var sut=new AssemblyReader(assemblyUtilMock.Object);
+            var sut=new AssemblyLoader(assemblyUtilMock.Object);
             
             // Act
             var actualAssembly=sut.LoadAssembly(thisAssembly);

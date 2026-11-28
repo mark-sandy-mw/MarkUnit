@@ -3,7 +3,7 @@ using MarkUnit.Assemblies;
 
 namespace MarkUnit.Classes
 {
-    internal interface IClassReader
+    internal interface IClassLoader
     {
         IEnumerable<IClassInfo> LoadFromAssemblies(IItemSet<IAssemblyInfo> assemblies);
     }

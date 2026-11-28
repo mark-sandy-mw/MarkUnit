@@ -4,7 +4,7 @@ using MarkUnit.Assemblies;
 
 namespace MarkUnit.Classes
 {
-    internal class ClassReader : IClassReader
+    internal class ClassLoader : IClassLoader
     {
         private readonly Dictionary<IAssemblyInfo, IClassInfo[]> _classes = new Dictionary<IAssemblyInfo, IClassInfo[]>();
 

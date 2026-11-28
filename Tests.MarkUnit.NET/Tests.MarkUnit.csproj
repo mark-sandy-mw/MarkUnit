@@ -69,12 +69,12 @@
     <Otherwise />
   </Choose>
   <ItemGroup>
-    <Compile Include="Assemblies\AssemblyReaderFixture.cs" />
+    <Compile Include="Assemblies\AssemblyLoaderFixture.cs" />
     <Compile Include="Assemblies\AssemblyAssertionFixture.cs" />
     <Compile Include="AssertionVerifierFixture.cs" />
     <Compile Include="Assemblies\AssemblyAssertionChainFixture.cs" />
-    <Compile Include="Classes\ClassCollectorFixture.cs" />
-    <Compile Include="Classes\ClassInfoCollectorFixture.cs" />
+    <Compile Include="Classes\ClassSourceFixture.cs" />
+    <Compile Include="Classes\ClassDependencyAnalyzerFixture.cs" />
     <Compile Include="Classes\ClassAssertionChainFixture.cs" />
     <Compile Include="Classes\ClassFilterFixture.cs" />
     <Compile Include="Classes\InterfaceAssertionFixture.cs" />

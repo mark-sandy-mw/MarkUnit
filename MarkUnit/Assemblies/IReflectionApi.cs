@@ -5,7 +5,7 @@ using System.Reflection;
 
 namespace MarkUnit.Assemblies
 {
-    internal interface IAssemblyUtils
+    internal interface IReflectionApi
     {
         IAssembly LoadFrom(string fullPathName);
         IAssembly LoadFromAssemblyName(string assemblyName);
@@ -16,7 +16,7 @@ namespace MarkUnit.Assemblies
         bool FileExists(string filename);
     }
 
-    internal class AssemblyUtils : IAssemblyUtils
+    internal class ReflectionApi : IReflectionApi
     {
         private Func<object, ResolveEventArgs,Assembly> _eventHandler;
 

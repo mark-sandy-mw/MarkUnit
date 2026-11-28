@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 MarkUnit is an alpha-stage .NET library for *architectural unit tests*: it loads a solution's assemblies via reflection and lets you assert layering rules with a fluent, sentence-like API, e.g.
 
 ```csharp
-var solution = Solution.Create().FromPath(@"c:\myProjects").Matching("XY.*.dll");
+var solution = Solution.Create().FromPath(@"c:\myProjects").Matching("XY.*");
 solution.EachClass().That().ImplementsInterface<IBackEndService>()
         .Should().BeDeclaredInAssemblyMatching("XY.Services").Check();
 solution.NoAssembly().That().Not().HasNameMatching("XY.DataController")
@@ -43,15 +43,20 @@ The fluent chain is a small grammar with five stages. Every stage type is named 
 - **`Quantifier`** comes from `Solution` (`EachClass()` → `Each`, `NoClass()` → `No`, `OnlyAClass()` → `Only`). `NegatesAssertion()` (No, Only) means no filtered item may satisfy the assertions, and `InvertsFilter()` (Only) applies `Not()` to the filter. Below the subject it travels as the `negateAssertion` bool.
 - **`ItemSet<T>`** is the core: it wraps a lazy `IEnumerable<T>`, `AppendCondition` adds a `Where`, and `Negate()` inverts only the *next* appended condition. Filters (`That`) and assertions (`Should`) each have their own `ItemSet<T>`. The assertion set starts from the filtered items.
 - **`AssertionVerifier<T>`** compares the two. Normally every filtered item must survive the assertions, and with `negateAssertion` nothing may survive. It reports the result to `TestResultLogger`, which writes to the console and throws `TestNotPassedException` (message = rule text + failing names) on failure.
-- **Verifiers are created only in `AssertionBase.CreateVerifier` / `Instances.CreateAssertionVerifier`.** Assertion classes take an `IAssertionVerifier<T>` (tests pass a mock) and give their assertion chain a `Check` callback.
-- **`Instances`** is a hand-rolled service locator used instead of a DI container (Ninject is in `packages.config` but unused). The readers are cached singletons. `Instances.ImmediateCheck` (set by `Solution.WithImmediateCheck()`) is global and only suppresses the "Passed:" output.
-- **Loading**: `IAssemblyCollector` (`AssemblyCollector` walks references from a main assembly, `DirectoryAssemblyCollector` scans a folder). `IAssemblyReader` and `IClassReader` wrap reflection. `ClassInfoCollector` fills in each class's referenced namespaces and classes. `AssemblyWrapper`, `IAssembly`, `IAssemblyUtils` and related types exist so the reflection layer can be mocked.
+- **Verifiers are created only in `AssertionBase.CreateVerifier` / `Services.CreateAssertionVerifier`.** Assertion classes take an `IAssertionVerifier<T>` (tests pass a mock) and give their assertion chain a `Check` callback.
+- **`Services`** is a hand-rolled service locator used instead of a DI container (Ninject is in `packages.config` but unused). Loaders and the dependency analyzer are shared singletons (their caches are reused). Sources are created per `Solution` by the `Create…()` methods. `Services.ImmediateCheck` (set by `Solution.WithImmediateCheck()`) is global and only suppresses the "Passed:" output.
+- **Loading**, with one suffix per job:
+  - **`…Source`** decides *which* items a rule sees. `IAssemblySource.SolutionAssemblies` comes from `MainAssemblySource` (main assembly + references) or `DirectoryAssemblySource` (.dll/.exe in a folder), filtered by `Pattern` on the **assembly name**. `ClassSource` gives the classes of those assemblies. Both assembly and class rules start from `SolutionAssemblies`.
+  - **`…Loader`** loads and caches. `AssemblyLoader` loads reflection-only and resolves references from `AssemblyPath`, then the GAC. `ClassLoader` reads the types of an assembly.
+  - **`ClassDependencyAnalyzer.Analyze`** fills in each class's referenced classes and namespaces.
+  - **`IReflectionApi`** wraps the static `Assembly`/`File`/`AppDomain` calls, and `IAssembly`/`AssemblyWrapper` wrap `System.Reflection.Assembly`, so the loading code can be mocked.
 - **`PredicateString`** is a static, global string builder. Each fluent call appends words to it so the result log reads like the rule, and `Solution.EachClass()`/etc. reset it. It's global mutable state, so rules aren't thread-safe and every new fluent method must call `PredicateString.Add(...)`.
 - **Pattern matching** (`StringHelper.Matches`): `*`-prefix/suffix wildcards only (exact, starts-with, ends-with, contains), case-insensitive. These aren't regexes. Only the `…BasedOnClassName(pattern, replacement)` overloads use a regex, via `StringHelper.MatchesNameBasedOn`: `Regex.Replace` on the class name produces a wildcard pattern.
 - **DSL method naming** (keep new methods consistent): `X(Expression<…> xFilter)` takes a predicate, `XMatching(string pattern)` a wildcard, `XNamed(string name)` an exact name. Filters use the third person (`Has`/`Is`/`Implements`) and assertions the plural (`Have`/`Be`/`Implement`/`Reference`/`Use`). Compile expressions once, outside the per-item lambda, and add a matching `PredicateString.Add(...)` text.
 
 ## Gotchas (current behavior)
 
-- `Instances.ImmediateCheck` is static, so `WithImmediateCheck()` affects every later `Solution` in the process. Tests that set it must reset it (see `SolutionFixture`).
-- `Instances.ClassCollector` is a single static instance shared across all `Solution`s, and `CreateClass` overwrites its `Assemblies` on each call.
+- `Services.ImmediateCheck` is static, so `WithImmediateCheck()` affects every later `Solution` in the process. Tests that set it must reset it (see `SolutionFixture`).
+- `Services.AssemblyLoader` is shared, so `AllAssemblies` and its `AssemblyPath` are process-wide. Sources filter by their own pattern or directory, so this is harmless today, but don't rely on `IAssemblyLoader.AllAssemblies` for solution membership.
+- Wildcards (`StringHelper.Matches`) only support `*` at the start and/or end. `"XY.*.dll"` is matched literally.
 - `TypeHelper.ImplementsInterface<T>` compares interface GUIDs because a code comment says `IsAssignableFrom` "does not work here". It only looks at the interfaces a type implements or inherits, never the type itself. So when you test an interface type `i` against `T`, also check `i.GUID == typeof(T).GUID` (see `InterfaceAssertion.ImplementsInterface<T>`).

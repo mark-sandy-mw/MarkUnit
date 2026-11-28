@@ -19,6 +19,9 @@ namespace Tests.MarkUnit.NET
         [DataRow("ABC", "B*", false)]
         [DataRow("ABC", "*C", true)]
         [DataRow("ABC", "*C*", true)]
+        [DataRow("ABC", "*", true)]
+        [DataRow("", "*", true)]
+        [DataRow("ABC", "**", true)]
 
         public void Matches_Should_UseAsteriskToDeterminePosition(string text, string pattern, bool expectedResult)
         {

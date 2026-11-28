@@ -11,16 +11,16 @@ using Moq;
 namespace Tests.MarkUnit.Classes
 {
     [TestClass]
-    public class ClassInfoCollectorFixture
+    public class ClassDependencyAnalyzerFixture
     {
         private MarkUnitClass _classInfo;
-        private ClassInfoCollector _sut;
+        private ClassDependencyAnalyzer _sut;
 
         [TestInitialize]
         public void Setup()
         {
-            var assemblyReaderMock = new Mock<IAssemblyReader>();
-             _sut=new ClassInfoCollector(assemblyReaderMock.Object);
+            var assemblyLoaderMock = new Mock<IAssemblyLoader>();
+             _sut=new ClassDependencyAnalyzer(assemblyLoaderMock.Object);
 
             var classToExamine = typeof(TestClass);
             IAssemblyInfo assembly=new MarkUnitAssembly(classToExamine.Assembly);
@@ -28,10 +28,10 @@ namespace Tests.MarkUnit.Classes
 
         }
         [TestMethod]
-        public void Examine_Should_ExtractTypeInfoFromConstructors()
+        public void Analyze_Should_ExtractTypeInfoFromConstructors()
         {
          
-            _sut.Examine(_classInfo);
+            _sut.Analyze(_classInfo);
             AssertReferencedClass<string>();
             AssertReferencedClass<int>();
         }
@@ -42,44 +42,44 @@ namespace Tests.MarkUnit.Classes
         }
 
         [TestMethod]
-        public void Examine_Should_ExtractTypeTypeInfoFromConstructorMethodBody()
+        public void Analyze_Should_ExtractTypeTypeInfoFromConstructorMethodBody()
         {
-            _sut.Examine(_classInfo);
+            _sut.Analyze(_classInfo);
             AssertReferencedClass<char>();
         }
      
         [TestMethod]
-        public void Examine_Should_ExtractTypeTypeInfoFromPrivateFields()
+        public void Analyze_Should_ExtractTypeTypeInfoFromPrivateFields()
         {
-            _sut.Examine(_classInfo);
+            _sut.Analyze(_classInfo);
             AssertReferencedClass<double>();
         }
  
         [TestMethod]
-        public void Examine_Should_ExtractTypeTypeInfoFromPublicMethodParameters()
+        public void Analyze_Should_ExtractTypeTypeInfoFromPublicMethodParameters()
         {
-            _sut.Examine(_classInfo);
+            _sut.Analyze(_classInfo);
             AssertReferencedClass<float>();
         }
 
         [TestMethod]
-        public void Examine_Should_ExtractTypeTypeInfoFromPublicMethodReturnTypes()
+        public void Analyze_Should_ExtractTypeTypeInfoFromPublicMethodReturnTypes()
         {
-            _sut.Examine(_classInfo);
+            _sut.Analyze(_classInfo);
             AssertReferencedClass<byte>();
         }
 
         [TestMethod]
-        public void Examine_Should_ExtractTypeTypeInfoFromNonPublicMethodParameters()
+        public void Analyze_Should_ExtractTypeTypeInfoFromNonPublicMethodParameters()
         {
-            _sut.Examine(_classInfo);
+            _sut.Analyze(_classInfo);
             AssertReferencedClass<float[]>();
         }
 
         [TestMethod]
-        public void Examine_Should_ExtractTypeTypeInfoFromNonMethodReturnTypes()
+        public void Analyze_Should_ExtractTypeTypeInfoFromNonMethodReturnTypes()
         {
-            _sut.Examine(_classInfo);
+            _sut.Analyze(_classInfo);
             AssertReferencedClass<byte[]>();
         }
 

@@ -16,14 +16,14 @@ namespace Tests.MarkUnit
         [TestCleanup]
         public void ResetImmediateCheck()
         {
-            Instances.ImmediateCheck = false;
+            Services.ImmediateCheck = false;
         }
 
         [TestMethod()]
         public void WithImmediateCheck_Should_Set_Static_ImmediateCheckField_To_True()
         {
-            new Solution(new Mock<IAssemblyCollector>().Object).WithImmediateCheck();
-            Assert.IsTrue(Instances.ImmediateCheck);
+            new Solution(new Mock<IAssemblySource>().Object).WithImmediateCheck();
+            Assert.IsTrue(Services.ImmediateCheck);
         }
 
         [TestMethod]
@@ -44,6 +44,29 @@ namespace Tests.MarkUnit
 
             var exception = Assert.ThrowsException<TestNotPassedException>(() => rule.Check());
             StringAssert.Contains(exception.Message, nameof(SolutionFixture));
+        }
+
+        [TestMethod]
+        public void AssemblyRules_Should_OnlyCheckSolutionAssemblies_NotReferencedFrameworkAssemblies()
+        {
+            // The test assembly references mscorlib, System, MarkUnit, Moq, ...; only "Tests.MarkUnit" matches the pattern.
+            CreateSolutionOfThisTestAssembly()
+                .NoAssembly().That().HasNameMatching("*")
+                .Should().HaveName(n => n.StartsWith("System") || n == "mscorlib")
+                .Check();
+        }
+
+        [TestMethod]
+        public void FromPath_Should_MatchPatternAgainstAssemblyName()
+        {
+            var directory = System.IO.Path.GetDirectoryName(typeof(SolutionFixture).Assembly.Location);
+            var rule = Solution.Create().FromPath(directory).Matching("Tests.MarkUnit")
+                .EachAssembly().That().HasNameMatching("Tests.MarkUnit")
+                .Should().ReferenceAssemblyNamed("SomethingElse");
+
+            // Throws only if the assembly was found: the pattern has no ".dll" and still selects Tests.MarkUnit.dll.
+            var exception = Assert.ThrowsException<TestNotPassedException>(() => rule.Check());
+            StringAssert.Contains(exception.Message, "Tests.MarkUnit");
         }
 
         private static Solution CreateSolutionOfThisTestAssembly()

@@ -7,7 +7,7 @@ Example:
 
 
     // We load a solution by specifying the path and a name filter. We could also specify any assembly. 
-    var solution = Solution.Create().FromPath("c:\myProjects").Matching("XY.*.dll"); 
+    var solution = Solution.Create().FromPath("c:\myProjects").Matching("XY.*"); 
     
     // We now declare our architectual rules and check them
     solution.EachClass().That().ImplementsInterface<IBackEndService>().Should().BeDeclaredInAssemblyMatching("XY.Services").Check();
@@ -16,12 +16,12 @@ Example:
     
 
 Basically, you will first create a solution, i.e. load all assemblies of your solution. There are two ways to do this. 
-The first described above will load all assemblies from a given that match a certain pattern.
+The first described above will load all assemblies (.dll and .exe files) from a given directory whose assembly name matches a certain pattern.
 The second method is done by specifying the main assembly, e.g. the assembly of your 'program'.
 
-    var solution = Solution.Create().FromMainAssembly(typeof(MainWindow).Assembly).Matching("XY.*.dll");
+    var solution = Solution.Create().FromMainAssembly(typeof(MainWindow).Assembly).Matching("XY.*");
 	
-This will load all assemblies that are referenced by the given assembly and their references. As this will also include all .NET and third party assemblies, you might consider filtering to use only the assemblies of your solution.
+This will load all assemblies that are referenced by the given assembly and their references. As this will also include all .NET and third party assemblies, you might consider filtering to use only the assemblies of your solution. Rules only check the assemblies (and their classes) that match the pattern; the pattern is matched against the assembly name, without ".dll".
 
     
 The project is in it's alpha state and requires tests, review and code improvements.

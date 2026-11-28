@@ -2,14 +2,14 @@
 {
     internal interface IClassFilterFactory
     {
-        IClassFilter Create(IClassCollector classCollector, Quantifier quantifier);
+        IClassFilter Create(IClassSource classSource, Quantifier quantifier);
     }
 
     internal class ClassFilterFactory : IClassFilterFactory
     {
-        public IClassFilter Create(IClassCollector classCollector, Quantifier quantifier)
+        public IClassFilter Create(IClassSource classSource, Quantifier quantifier)
         {
-            var classes = classCollector.Get();
+            var classes = classSource.GetClasses();
             var classFilter = new ItemSet<IClassInfo>(classes);
             var result = new ClassFilter(classFilter, quantifier.NegatesAssertion());
             return quantifier.InvertsFilter() ? result.Not() : result;

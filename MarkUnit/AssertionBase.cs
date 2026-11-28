@@ -24,7 +24,7 @@ namespace MarkUnit
         /// </summary>
         protected static IAssertionVerifier<T> CreateVerifier(IItemSet<T> items, bool negateAssertion)
         {
-            return Instances.CreateAssertionVerifier(items, new ItemSet<T>(items.FilteredItems), negateAssertion);
+            return Services.CreateAssertionVerifier(items, new ItemSet<T>(items.FilteredItems), negateAssertion);
         }
 
         protected TChain Chain { get; set; }

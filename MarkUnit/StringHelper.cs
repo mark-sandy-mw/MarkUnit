@@ -18,7 +18,7 @@ namespace MarkUnit
 
         public static bool Matches(this string text, string pattern)
         {
-            if (string.IsNullOrEmpty(pattern))
+            if (string.IsNullOrEmpty(pattern) || pattern == "*")
             {
                 return true;
             }

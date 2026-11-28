@@ -6,18 +6,18 @@ using MarkUnit.Assemblies;
 
 namespace MarkUnit.Classes
 {
-    internal class ClassInfoCollector
-        : IClassInfoCollector
+    internal class ClassDependencyAnalyzer
+        : IClassDependencyAnalyzer
     {
-        private readonly IAssemblyReader _assemblyReader;
+        private readonly IAssemblyLoader _assemblyLoader;
         private readonly Dictionary<Type, IClassInfo> _classes = new Dictionary<Type, IClassInfo>();
 
-        public ClassInfoCollector(IAssemblyReader assemblyReader)
+        public ClassDependencyAnalyzer(IAssemblyLoader assemblyLoader)
         {
-            _assemblyReader = assemblyReader;
+            _assemblyLoader = assemblyLoader;
         }
 
-        public void Examine(IClassInfo classInfo)
+        public void Analyze(IClassInfo classInfo)
         {
             if (_classes.ContainsKey(classInfo.ClassType)) return;
             CollectInfoFromConstructors(classInfo);
@@ -108,7 +108,7 @@ namespace MarkUnit.Classes
         {
             if (!_classes.TryGetValue(type, out IClassInfo result))
             {
-                result = new MarkUnitClass(_assemblyReader.LoadAssembly(new AssemblyWrapper(type.Assembly)), type);
+                result = new MarkUnitClass(_assemblyLoader.LoadAssembly(new AssemblyWrapper(type.Assembly)), type);
             }
 
             return result;

@@ -80,7 +80,7 @@ namespace Tests.MarkUnit.Classes
             var mockClass1 = new Mock<IInterface>();
             var mockClass2 = new Mock<IInterface>();
             SetupClass<Class1>(mockClass1, "A", 1);
-            SetupClass<AssemblyCollector>(mockClass2, "B", 2);
+            SetupClass<MainAssemblySource>(mockClass2, "B", 2);
             var sut = CreateSystemUnderTest(mockClass1.Object, mockClass2.Object);
 
             // Act
@@ -98,7 +98,7 @@ namespace Tests.MarkUnit.Classes
             var mockClass1 = new Mock<IInterface>();
             var mockClass2 = new Mock<IInterface>();
             SetupClass<Class1>(mockClass1, "A", 1);
-            SetupClass<AssemblyCollector>(mockClass2, "B", 2);
+            SetupClass<MainAssemblySource>(mockClass2, "B", 2);
             var sut = CreateSystemUnderTest(mockClass1.Object, mockClass2.Object);
 
             // Act
