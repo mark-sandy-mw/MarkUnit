@@ -10,3 +10,5 @@ UnitTestProject1/
 SampleApp/
 *.FileListAbsolute.txt
 
+Examples/MarkUnit.Examples/bin/
+Examples/MarkUnit.Examples/obj/
