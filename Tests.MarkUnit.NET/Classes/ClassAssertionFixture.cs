@@ -109,18 +109,27 @@ namespace Tests.MarkUnit.Classes
         }
 
         [TestMethod()]
-        public void UsesClassMatching_Should_AppendConditionToVerifier()
+        public void UseClassWithNameBasedOnClassName_Should_MatchUsedClassNamedAfterTheClass()
         {
+            // Class "A" uses class "AB"; "AB" has no references.
             var sut = CreateSystemUnderTest();
-            sut.UsesClassMatching("(\\w+)[0-1]", "$12");
+            sut.UseClassWithNameBasedOnClassName("^(A)$", "$1B");
             AssertThatSavedPredicateMatchesClass1AndNotClass2();
         }
 
         [TestMethod()]
-        public void BeInAssemblyMatching_Should_AppendConditionToVerifier()
+        public void UseClassWithNameBasedOnClassName_Should_NotMatch_WhenNoUsedClassHasTheDerivedName()
         {
             var sut = CreateSystemUnderTest();
-            sut.BeInAssemblyMatching("Assembly1");
+            sut.UseClassWithNameBasedOnClassName("^(A)$", "$1C");
+            Assert.IsFalse(_savedPredicate(_mockClass1.Object));
+        }
+
+        [TestMethod()]
+        public void BeDeclaredInAssemblyMatching_Should_AppendConditionToVerifier()
+        {
+            var sut = CreateSystemUnderTest();
+            sut.BeDeclaredInAssemblyMatching("Assembly1");
             AssertThatSavedPredicateMatchesClass1AndNotClass2();
         }
 

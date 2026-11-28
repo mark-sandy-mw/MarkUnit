@@ -9,12 +9,12 @@ MarkUnit is an alpha-stage .NET library for *architectural unit tests*: it loads
 ```csharp
 var solution = Solution.Create().FromPath(@"c:\myProjects").Matching("XY.*.dll");
 solution.EachClass().That().ImplementsInterface<IBackEndService>()
-        .Should().BeInAssemblyMatching("XY.Services").Check();
+        .Should().BeDeclaredInAssemblyMatching("XY.Services").Check();
 solution.NoAssembly().That().Not().HasNameMatching("XY.DataController")
         .Should().ReferenceAssembliesMatching("System.Data").Check();
 ```
 
-Every rule chain must end with `Check()`. Naming convention: filter methods after `That()` are third person (`HasNameMatching`, `ImplementsInterface`), and assertion methods after `Should()` are plural (`HaveNameMatching`, `ImplementInterface`). The README's samples are slightly out of date (it says `FromAssembly`, the code has `FromMainAssembly`), so trust the interfaces in `MarkUnit/` over the README.
+Every rule chain must end with `Check()`, which throws `TestNotPassedException` when the rule fails. The README documents the method naming convention, and the "DSL method naming" bullet below repeats it.
 
 ## Build and test
 
@@ -47,7 +47,8 @@ The fluent chain is a small grammar with five stages. Every stage type is named 
 - **`Instances`** is a hand-rolled service locator used instead of a DI container (Ninject is in `packages.config` but unused). The readers are cached singletons. `Instances.ImmediateCheck` (set by `Solution.WithImmediateCheck()`) is global and only suppresses the "Passed:" output.
 - **Loading**: `IAssemblyCollector` (`AssemblyCollector` walks references from a main assembly, `DirectoryAssemblyCollector` scans a folder). `IAssemblyReader` and `IClassReader` wrap reflection. `ClassInfoCollector` fills in each class's referenced namespaces and classes. `AssemblyWrapper`, `IAssembly`, `IAssemblyUtils` and related types exist so the reflection layer can be mocked.
 - **`PredicateString`** is a static, global string builder. Each fluent call appends words to it so the result log reads like the rule, and `Solution.EachClass()`/etc. reset it. It's global mutable state, so rules aren't thread-safe and every new fluent method must call `PredicateString.Add(...)`.
-- **Pattern matching** (`StringHelper.Matches`): `*`-prefix/suffix wildcards only (exact, starts-with, ends-with, contains), case-insensitive. These aren't regexes, except `UsesClassMatching`, which uses `Regex.Replace`.
+- **Pattern matching** (`StringHelper.Matches`): `*`-prefix/suffix wildcards only (exact, starts-with, ends-with, contains), case-insensitive. These aren't regexes. Only the `…BasedOnClassName(pattern, replacement)` overloads use a regex, via `StringHelper.MatchesNameBasedOn`: `Regex.Replace` on the class name produces a wildcard pattern.
+- **DSL method naming** (keep new methods consistent): `X(Expression<…> xFilter)` takes a predicate, `XMatching(string pattern)` a wildcard, `XNamed(string name)` an exact name. Filters use the third person (`Has`/`Is`/`Implements`) and assertions the plural (`Have`/`Be`/`Implement`/`Reference`/`Use`). Compile expressions once, outside the per-item lambda, and add a matching `PredicateString.Add(...)` text.
 
 ## Gotchas (current behavior)
 

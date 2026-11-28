@@ -9,22 +9,22 @@ namespace MarkUnit.Classes
         : FilterBase<IClassInfo, IClassFilter, IClassAssertion, IClassFilterChain>,
           IClassFilter
     {
-        public ClassFilter(IItemSet<IClassInfo> classFilter, bool negateAssertion)
-            : base(classFilter)
+        public ClassFilter(IItemSet<IClassInfo> classes, bool negateAssertion)
+            : base(classes)
         {
-            Chain = new ClassFilterChain(this, classFilter, negateAssertion);
+            Chain = new ClassFilterChain(this, classes, negateAssertion);
         }
 
-        public IClassFilterChain HasName(Expression<Predicate<string>> nameFilterExpression)
+        public IClassFilterChain HasName(Expression<Predicate<string>> nameFilter)
         {
-            var nameFilter = nameFilterExpression.Compile();
-            PredicateString.Add($"has name matching '{nameFilterExpression}'");
-            return AppendCondition(c => nameFilter(c.Name));
+            PredicateString.Add($"has a name matching {nameFilter}");
+            var predicate = nameFilter.Compile();
+            return AppendCondition(c => predicate(c.Name));
         }
 
         public IClassFilterChain HasNameMatching(string pattern)
         {
-            PredicateString.Add($"has name matching '{pattern}'");
+            PredicateString.Add($"has a name matching '{pattern}'");
             return AppendCondition(c => c.Name.Matches(pattern));
         }
 
@@ -47,29 +47,30 @@ namespace MarkUnit.Classes
             return AppendCondition(c => predicate(c.ClassType));
         }
 
-        public IClassFilterChain IsDeclaredInAssemblyMatching(string pattern)
+        public IClassFilterChain IsDeclaredInAssembly(Expression<Predicate<Assembly>> assemblyFilter)
         {
-            PredicateString.Add($"is declared in an assembly matching '{pattern}");
-            return AppendCondition(c => c.AssemblyInfo.Name.Matches(pattern));
-        }
-
-        public IClassFilterChain IsDeclaredInAssembly(string name)
-        {
-            PredicateString.Add($"is declared in an assembly '{name}'");
-            return AppendCondition(c => c.AssemblyInfo.Name == name);
-        }
-
-        public IClassFilterChain IsDeclaredInAssembly(Expression<Predicate<Assembly>> assemblyFilterExpression)
-        {
-            var predicate = assemblyFilterExpression.Compile();
-            PredicateString.Add($"is declared in an assembly matching '{assemblyFilterExpression}'");
+            PredicateString.Add($"is declared in an assembly matching {assemblyFilter}");
+            var predicate = assemblyFilter.Compile();
             return AppendCondition(c => predicate(c.AssemblyInfo.Assembly.Assembly));
         }
 
-        public IClassFilterChain Is(Expression<Predicate<Type>> typeExpression)
+        public IClassFilterChain IsDeclaredInAssemblyMatching(string pattern)
         {
-            PredicateString.Add($"Is {typeExpression}");
-            return AppendCondition(c => typeExpression.Compile()(c.ClassType));
+            PredicateString.Add($"is declared in an assembly matching '{pattern}'");
+            return AppendCondition(c => c.AssemblyInfo.Name.Matches(pattern));
+        }
+
+        public IClassFilterChain IsDeclaredInAssemblyNamed(string name)
+        {
+            PredicateString.Add($"is declared in an assembly named '{name}'");
+            return AppendCondition(c => c.AssemblyInfo.Name == name);
+        }
+
+        public IClassFilterChain Is(Expression<Predicate<Type>> typeFilter)
+        {
+            PredicateString.Add($"is {typeFilter}");
+            var predicate = typeFilter.Compile();
+            return AppendCondition(c => predicate(c.ClassType));
         }
 
         public IClassFilterChain HasAttribute<TAttribute>()

@@ -11,18 +11,18 @@
 
         public IInterfaceAssertion That()
         {
-            return WhichOrThat("that");
-        }
-
-        private IInterfaceAssertion WhichOrThat(string word)
-        {
-            PredicateString.Add(word);
-            return _interfaceAssertion;
+            return ThatOrWhich("that");
         }
 
         public IInterfaceAssertion Which()
         {
-            return WhichOrThat("which");
+            return ThatOrWhich("which");
+        }
+
+        private IInterfaceAssertion ThatOrWhich(string word)
+        {
+            PredicateString.Add(word);
+            return _interfaceAssertion;
         }
     }
 }

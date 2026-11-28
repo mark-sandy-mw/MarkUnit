@@ -15,19 +15,15 @@ namespace MarkUnit.Assemblies
 
         public IAssemblyFilterChain HasName(Expression<Predicate<string>> nameFilter)
         {
-            PredicateString.Add($"has name matching {nameFilter}");
-            return InnerHasName(nameFilter.Compile());
+            PredicateString.Add($"has a name matching {nameFilter}");
+            var predicate = nameFilter.Compile();
+            return AppendCondition(a => predicate(a.Name));
         }
 
         public IAssemblyFilterChain HasNameMatching(string pattern)
         {
-            PredicateString.Add($"has name matching '{pattern}'");
-            return InnerHasName(n => n.Matches(pattern));
-        }
-
-        private IAssemblyFilterChain InnerHasName(Predicate<string> nameFilter)
-        {
-            return AppendCondition(a => nameFilter(a.Name));
+            PredicateString.Add($"has a name matching '{pattern}'");
+            return AppendCondition(a => a.Name.Matches(pattern));
         }
     }
 }

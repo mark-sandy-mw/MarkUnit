@@ -6,11 +6,16 @@ namespace MarkUnit
 {
     public static class StringHelper
     {
-        public static bool MatchesRegEx(this string name, string original,string regExOnClassName, string regExOnMatchingClass)
+        /// <summary>
+        /// true if <paramref name="name"/> matches the wildcard pattern
+        /// <c>Regex.Replace(baseName, baseNamePattern, replacement)</c>.
+        /// </summary>
+        public static bool MatchesNameBasedOn(this string name, string baseName, string baseNamePattern, string replacement)
         {
-            string repl = Regex.Replace(original, regExOnClassName, regExOnMatchingClass);
-            return name.Matches(repl);
+            var expectedName = Regex.Replace(baseName, baseNamePattern, replacement);
+            return name.Matches(expectedName);
         }
+
         public static bool Matches(this string text, string pattern)
         {
             if (string.IsNullOrEmpty(pattern))

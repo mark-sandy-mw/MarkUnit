@@ -125,7 +125,7 @@ namespace Tests.MarkUnit.Classes
             Assert.IsTrue(classFilter.FilteredItems.Any(f=>f.Name=="A"));
         }
         [TestMethod]
-        public void IsDeclaredInAssembly_Should_FilterByAssemblyName()
+        public void IsDeclaredInAssemblyNamed_Should_FilterByAssemblyName()
         {
             var classFilter=new ItemSet<IClassInfo>(CreateSampleClasses());
             var sut = new ClassFilter(classFilter, false);
@@ -136,7 +136,7 @@ namespace Tests.MarkUnit.Classes
             _mockClass2.SetupGet(c => c.AssemblyInfo).Returns(otherAssembly);
             _mockClass3.SetupGet(c => c.AssemblyInfo).Returns(otherAssembly);
 
-            sut.IsDeclaredInAssembly(sampleAssembly.Name);
+            sut.IsDeclaredInAssemblyNamed(sampleAssembly.Name);
             
             Assert.AreEqual(1,classFilter.FilteredItems.Count());
             Assert.IsTrue(classFilter.FilteredItems.Any(f=>f.Name=="A"));
@@ -161,7 +161,7 @@ namespace Tests.MarkUnit.Classes
         }
 
         [TestMethod]
-        public void IsDeclaredInAssemblyMatching_Should_FilterByPAttern()
+        public void IsDeclaredInAssemblyMatching_Should_FilterByPattern()
         {
             var classFilter=new ItemSet<IClassInfo>(CreateSampleClasses());
             var sut = new ClassFilter(classFilter, false);

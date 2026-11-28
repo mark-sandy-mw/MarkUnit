@@ -16,10 +16,28 @@ namespace Tests.MarkUnit.Classes
         private readonly Mock<IInterface> _mockClass2 = new Mock<IInterface>();
 
         [TestMethod]
-        public void HasMatchingName_Should_CompareStringToAnyImplementedInterface()
+        public void HasNameBasedOnClassName_Should_MatchPatternComputedFromClassType()
         {
             var sut = CreateSystemUnderTest();
-            sut.HasMatchingName(t => "IInterfaceOfClass1");
+            sut.HasNameBasedOnClassName(t => "IInterfaceOfClass1");
+            AssertThatSavedPredicateMatchesClass1AndNotClass2();
+        }
+
+        [TestMethod]
+        public void HasNameBasedOnClassName_Should_MatchRegexReplacementOfClassName()
+        {
+            // The class mocks are named "A" and "B".
+            var sut = CreateSystemUnderTest();
+            sut.HasNameBasedOnClassName("^A$", "IInterfaceOfClass1");
+            AssertThatSavedPredicateMatchesClass1AndNotClass2();
+        }
+
+        [TestMethod]
+        public void HasNameBasedOnClassName_Should_ExpectClassNameWithIPrefix_ByDefault()
+        {
+            _mockClass1.SetupGet(c => c.Name).Returns("InterfaceOfClass1");
+            var sut = CreateSystemUnderTest();
+            sut.HasNameBasedOnClassName();
             AssertThatSavedPredicateMatchesClass1AndNotClass2();
         }
 
@@ -85,7 +103,7 @@ namespace Tests.MarkUnit.Classes
 
             // Act
             string thisAssembly = typeof(Class1).Assembly.FullName.Split(',')[0].Substring(3);
-            sut.IsDeclaredInAssemblyMatching("*" + thisAssembly+",*");
+            sut.IsDeclaredInAssemblyMatching("*" + thisAssembly);
 
             // Assert
             Assert.IsTrue(_savedPredicate(mockClass1.Object));

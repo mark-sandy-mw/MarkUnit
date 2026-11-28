@@ -46,10 +46,10 @@ namespace Tests.MarkUnit.Assemblies
         }
 
         [TestMethod()]
-        public void ReferenceAssembly_Should_CheckThatReferenceAssemblyMatchesName()
+        public void ReferenceAssemblyNamed_Should_CheckThatAnyReferencedAssemblyHasName()
         {
             var sut = CreateSystemUnderTest();
-            sut.ReferenceAssembly("ReferencedFromA");
+            sut.ReferenceAssemblyNamed("ReferencedFromA");
             AssertThatSavedPredicateMatchesAssembly1AndNotAssembly2();
         }
 
@@ -76,10 +76,10 @@ namespace Tests.MarkUnit.Assemblies
         }
 
         [TestMethod()]
-        public void ReferenceAssembliesMatching_Should_Should_CheckThatAnyReferencedAssemblyMatchesFilterExpression()
+        public void ReferenceAssemblies_Should_CheckThatAnyReferencedAssemblyMatchesFilterExpression()
         {
             var sut = CreateSystemUnderTest();
-            sut.ReferenceAssembliesMatching(a=>a.Name.Matches("*FromA"));
+            sut.ReferenceAssemblies(a=>a.Name.Matches("*FromA"));
             AssertThatSavedPredicateMatchesAssembly1AndNotAssembly2();
         }
     }
