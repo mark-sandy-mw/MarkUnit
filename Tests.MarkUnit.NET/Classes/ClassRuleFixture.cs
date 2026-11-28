@@ -69,7 +69,7 @@ namespace Tests.MarkUnit.Classes
         {
             var verifierMock = new Mock<IAssertionVerifier<IClassInfo>>(MockBehavior.Loose);
             verifierMock.Setup(v => v.AppendCondition(It.IsAny<Predicate<IClassInfo>>())).Callback<Predicate<IClassInfo>>(p => _savedPredicate = p);
-            var filter=new FilteredClasses(new []{_mockClass1.Object, _mockClass2.Object});
+            var filter=new Filter<IClassInfo>(new []{_mockClass1.Object, _mockClass2.Object});
             verifierMock.SetupGet(v => v.Items).Returns(filter);
             var sut = new ClassRule(verifierMock.Object);
             return sut;
@@ -103,7 +103,7 @@ namespace Tests.MarkUnit.Classes
         [TestMethod()]
         public void ImplementInterface_Should_AppendConditionToVerifier()
         {
-            var f=new FilteredClasses(new []{_mockClass1.Object});
+            var f=new Filter<IClassInfo>(new []{_mockClass1.Object});
             var sut = new ClassRule(f,false);
             sut.ImplementInterface().That().HasNameMatching(nameof(IInterfaceOfClass1)).Check();
         }

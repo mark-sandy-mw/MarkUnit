@@ -1,4 +1,5 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using MarkUnit;
 using MarkUnit.Classes;
 using System;
 using System.Collections.Generic;
@@ -19,7 +20,7 @@ namespace Tests.MarkUnit.Classes
         [TestMethod()]
         public void Get_Should_ExamineAllClassesFromAssemblies()
         {
-            var assemblyFilter=new Mock<IFilteredAssemblies>().Object; 
+            var assemblyFilter=new Mock<IFilter<IAssemblyInfo>>().Object; 
             var classReaderMock = new Mock<IClassReader>();
             var c1 = new Mock<IClassInfo>().Object;
             var c2 = new Mock<IClassInfo>().Object;

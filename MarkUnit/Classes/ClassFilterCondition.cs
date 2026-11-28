@@ -2,7 +2,7 @@
 {
     internal class ClassFilterCondition
         : FilterConditionBase<IClassCollection, IClassTestCondition, IClassInfo>,
-          IClassBinaryOperator
+          IReducedClassCollection
     {
         public ClassFilterCondition(IClassCollection condition, IFilter<IClassInfo> filter, bool negate)
             : base(condition, filter, negate)

@@ -7,7 +7,7 @@ namespace MarkUnit.Assemblies
         : TestCollectionBase<IAssemblyInfo, IAssemblyCollection, IAssemblyTestCondition, IReducedAssemblyCollection>,
           IAssemblyCollection
     {
-        public AssemblyCollection(FilteredAssemblies assemblies, bool negate)
+        public AssemblyCollection(IFilter<IAssemblyInfo> assemblies, bool negate)
             : base(assemblies)
         {
             FilterCondition = new AssemblyFilterCondition(this, assemblies, negate);

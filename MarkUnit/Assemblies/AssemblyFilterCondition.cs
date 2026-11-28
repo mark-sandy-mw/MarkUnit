@@ -2,7 +2,6 @@
 {
     internal class AssemblyFilterCondition
         : FilterConditionBase<IAssemblyCollection, IAssemblyTestCondition, IAssemblyInfo>,
-          IAssemblyFilterCondition,
           IReducedAssemblyCollection
     {
         public AssemblyFilterCondition(IAssemblyCollection condition, IFilter<IAssemblyInfo> filter, bool negate)

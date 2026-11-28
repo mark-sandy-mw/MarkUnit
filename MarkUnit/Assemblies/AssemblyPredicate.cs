@@ -27,7 +27,7 @@
         {
             PredicateString.Add(word);
             var assemblies = _assemblyCollector.Get();
-            var assemblyFilter = new FilteredAssemblies(assemblies);
+            var assemblyFilter = new Filter<IAssemblyInfo>(assemblies);
             var result= new AssemblyCollection(assemblyFilter, _negate);
             return _not ? result.Not() : result;
         }

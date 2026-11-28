@@ -27,7 +27,7 @@ Every rule chain must end with `Check()`. Naming convention: filter methods afte
 
 ## Architecture
 
-The fluent chain is a small grammar, and each grammatical position is its own interface/class. The same pattern exists twice, under `MarkUnit/Assemblies/` (`IAssemblyInfo`) and `MarkUnit/Classes/` (`IClassInfo`, plus a parallel `Interface*` set for interface rules). A change to one usually needs the same change in the other.
+The fluent chain is a small grammar, and each grammatical position is its own interface/class. The same pattern exists twice, under `MarkUnit/Assemblies/` (`IAssemblyInfo`) and `MarkUnit/Classes/` (`IClassInfo`, plus `ClassMatchingInterfaceCondition` for the nested `Should().ImplementInterface().That()…` assertions). A change to one usually needs the same change in the other.
 
 ```
 Solution.EachClass()/NoClass()/OnlyAClass()   -> ClassPredicate        (quantifier: negate/not flags)

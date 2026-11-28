@@ -9,7 +9,7 @@ namespace MarkUnit.Classes
         : TestCollectionBase<IClassInfo, IClassCollection, IClassTestCondition, IReducedClassCollection>,
           IClassCollection
     {
-        public ClassCondition(FilteredClasses classFilter, bool negate)
+        public ClassCondition(IFilter<IClassInfo> classFilter, bool negate)
             : base(classFilter)
         {
             FilterCondition = new ClassFilterCondition(this, classFilter, negate);

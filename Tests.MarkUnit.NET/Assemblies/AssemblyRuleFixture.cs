@@ -24,7 +24,7 @@ namespace Tests.MarkUnit.Assemblies
             CreateSampleAssemblies();
             var verifierMock = new Mock<IAssertionVerifier<IAssemblyInfo>>(MockBehavior.Loose);
             verifierMock.Setup(v => v.AppendCondition(It.IsAny<Predicate<IAssemblyInfo>>())).Callback<Predicate<IAssemblyInfo>>(p => _savedPredicate = p);
-            var filter=new FilteredAssemblies(new []{_mockAssembly1.Object, _mockAssembly2.Object});
+            var filter=new Filter<IAssemblyInfo>(new []{_mockAssembly1.Object, _mockAssembly2.Object});
             verifierMock.SetupGet(v => v.Items).Returns(filter);
             var sut = new AssemblyRule(verifierMock.Object);
             return sut;

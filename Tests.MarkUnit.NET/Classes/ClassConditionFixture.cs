@@ -15,7 +15,7 @@ namespace Tests.MarkUnit.Classes
         [TestMethod]
         public void HasName_Should_FilterByPredicate()
         {
-            var classFilter=new FilteredClasses(CreateSampleClasses());
+            var classFilter=new Filter<IClassInfo>(CreateSampleClasses());
             var sut = new ClassCondition(classFilter, false);
             
             sut.HasName(s => s == "A");
@@ -27,7 +27,7 @@ namespace Tests.MarkUnit.Classes
         [TestMethod]
         public void HasNameMatching_Should_FilterByPattern()
         {
-            var classFilter=new FilteredClasses(CreateSampleClasses());
+            var classFilter=new Filter<IClassInfo>(CreateSampleClasses());
             var sut = new ClassCondition(classFilter, false);
             
             sut.HasNameMatching("A");
@@ -39,7 +39,7 @@ namespace Tests.MarkUnit.Classes
         [TestMethod]
         public void ImplementsInterface_Should_FilterByImplementedInterface()
         {
-            var classFilter=new FilteredClasses(CreateSampleClasses());
+            var classFilter=new Filter<IClassInfo>(CreateSampleClasses());
             var sut = new ClassCondition(classFilter, false);
             _mockClass1.SetupGet(c => c.ClassType).Returns(typeof(SampleImplementation));
             _mockClass2.SetupGet(c => c.ClassType).Returns(typeof(int));
@@ -54,7 +54,7 @@ namespace Tests.MarkUnit.Classes
         [TestMethod]
         public void ImplementsInterfaceMatching_Should_FilterByImplementedInterfaceName()
         {
-            var classFilter=new FilteredClasses(CreateSampleClasses());
+            var classFilter=new Filter<IClassInfo>(CreateSampleClasses());
             var sut = new ClassCondition(classFilter, false);
             _mockClass1.SetupGet(c => c.ClassType).Returns(typeof(SampleImplementation));
             _mockClass2.SetupGet(c => c.ClassType).Returns(typeof(int));
@@ -69,7 +69,7 @@ namespace Tests.MarkUnit.Classes
         [TestMethod]
         public void Is_Should_FilterByTypePredicate()
         {
-            var classFilter=new FilteredClasses(CreateSampleClasses());
+            var classFilter=new Filter<IClassInfo>(CreateSampleClasses());
             var sut = new ClassCondition(classFilter, false);
             _mockClass1.SetupGet(c => c.ClassType).Returns(typeof(SampleImplementation));
             _mockClass2.SetupGet(c => c.ClassType).Returns(typeof(int));
@@ -84,7 +84,7 @@ namespace Tests.MarkUnit.Classes
         [TestMethod]
         public void HasAttribute_Should_FilterByAttribute()
         {
-            var classFilter=new FilteredClasses(CreateSampleClasses());
+            var classFilter=new Filter<IClassInfo>(CreateSampleClasses());
             var sut = new ClassCondition(classFilter, false);
             _mockClass1.SetupGet(c => c.ClassType).Returns(typeof(ClassConditionFixture));
             _mockClass2.SetupGet(c => c.ClassType).Returns(typeof(int));
@@ -99,7 +99,7 @@ namespace Tests.MarkUnit.Classes
         [TestMethod]
         public void IsDerivedFrom_Should_FilterByTypePredicate()
         {
-            var classFilter=new FilteredClasses(CreateSampleClasses());
+            var classFilter=new Filter<IClassInfo>(CreateSampleClasses());
             var sut = new ClassCondition(classFilter, false);
             _mockClass1.SetupGet(c => c.ClassType).Returns(typeof(SampleDerived));
             _mockClass2.SetupGet(c => c.ClassType).Returns(typeof(int));
@@ -113,7 +113,7 @@ namespace Tests.MarkUnit.Classes
         [TestMethod]
         public void IsDerivedFrom_Should_FilterByTypePredicate_WhenTypeIsGeneric()
         {
-            var classFilter=new FilteredClasses(CreateSampleClasses());
+            var classFilter=new Filter<IClassInfo>(CreateSampleClasses());
             var sut = new ClassCondition(classFilter, false);
             _mockClass1.SetupGet(c => c.ClassType).Returns(typeof(ClassCondition));
             _mockClass2.SetupGet(c => c.ClassType).Returns(typeof(int));
@@ -127,7 +127,7 @@ namespace Tests.MarkUnit.Classes
         [TestMethod]
         public void IsDeclaredInAssembly_Should_FilterByAssemblyName()
         {
-            var classFilter=new FilteredClasses(CreateSampleClasses());
+            var classFilter=new Filter<IClassInfo>(CreateSampleClasses());
             var sut = new ClassCondition(classFilter, false);
            
             var sampleAssembly = new MarkUnitAssembly(GetType().Assembly);
@@ -145,7 +145,7 @@ namespace Tests.MarkUnit.Classes
         [TestMethod]
         public void IsDeclaredInAssembly_Should_FilterByPredicate()
         {
-            var classFilter=new FilteredClasses(CreateSampleClasses());
+            var classFilter=new Filter<IClassInfo>(CreateSampleClasses());
             var sut = new ClassCondition(classFilter, false);
            
             var sampleAssembly = new MarkUnitAssembly(GetType().Assembly);
@@ -163,7 +163,7 @@ namespace Tests.MarkUnit.Classes
         [TestMethod]
         public void IsDeclaredInAssemblyMatching_Should_FilterByPAttern()
         {
-            var classFilter=new FilteredClasses(CreateSampleClasses());
+            var classFilter=new Filter<IClassInfo>(CreateSampleClasses());
             var sut = new ClassCondition(classFilter, false);
            
             var sampleAssembly = new MarkUnitAssembly(GetType().Assembly);

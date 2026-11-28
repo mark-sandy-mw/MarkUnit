@@ -21,17 +21,4 @@ namespace Tests.MarkUnit.Classes
             followUpMock.Verify(f=>f.Check(),Times.Once);
         }
     }
-
-    [TestClass]
-    public class InterfaceLogicalLinkFixture
-    {
-        [TestMethod]
-        public void Check_Should_CallCheckOfFollowUp()
-        {
-            var followUpMock = new Mock<IInternalInterfaceTestCondition>(MockBehavior.Loose);
-            var sut=new InterfaceLogicalLink(followUpMock.Object);
-            sut.Check();
-            followUpMock.Verify(f=>f.Check(),Times.Once);
-        }
-    }
 }

@@ -4,6 +4,6 @@ namespace MarkUnit.Classes
 {
     internal interface IClassCollector : ICollector<IClassInfo>
     {
-        IFilteredAssemblies Assemblies { get; set; }
+        IFilter<IAssemblyInfo> Assemblies { get; set; }
     }
 }

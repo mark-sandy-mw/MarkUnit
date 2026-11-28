@@ -79,7 +79,7 @@ namespace MarkUnit
         private IClassPredicate CreateClass(bool negate, bool not)
         {
             var classCollector = Instances.ClassCollector;
-            classCollector.Assemblies=new FilteredAssemblies(_assemblyCollector.SolutionAssemblies);
+            classCollector.Assemblies=new Filter<IAssemblyInfo>(_assemblyCollector.SolutionAssemblies);
             return new ClassPredicate(classCollector, negate,not);
         }
 
